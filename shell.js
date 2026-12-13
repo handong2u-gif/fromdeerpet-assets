@@ -2,7 +2,7 @@
    Imweb keeps login, cart, checkout, orders and product options; this file only swaps the look.
    ?fdp=off turns it off for this browser (?fdp=on turns it back on). */
 (function () {
-  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@5d2800d8af61b3935beea340dba4875b4c96cad3/';
+  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@9f8debf9575314d81d5cf73b89580cfcbce2ea58/';
   var H = document.documentElement;
   var q = new URLSearchParams(location.search);
   try {
@@ -13,7 +13,7 @@
   if (/^\/admin/.test(location.pathname)) return bail();
 
   var path = location.pathname.replace(/\/+$/, '') || '/';
-  var PAGES = { home: 1, brand: 1, story: 1, dog: 1, cat: 1, stick: 1, mag: 1 };
+  var PAGES = { home: 1, brand: 1, story: 1, dog: 1, cat: 1, stick: 1, mag: 1, inbox: 1 };
   var page = null;
   if (path === '/') page = PAGES[q.get('p')] ? q.get('p') : (q.toString() && !q.get('p') && !q.get('fdp') ? null : 'home');
   else if (path === '/dog') page = 'dog';
@@ -66,7 +66,7 @@
       var chrome = r[0], i = r[0].indexOf('<section class="fbx"');
       var nav = el(chrome.slice(0, i), 'fdp-navroot'), foot = el(chrome.slice(i), 'fdp-footroot'), ov = el('', 'fdp-ovroot');
       document.body.insertBefore(nav, document.body.firstChild);
-      if (/^\/(shop_payment|shop_cart|login|join|order)/.test(path)) { var fb = foot.querySelector('.fbx'); if (fb) fb.remove(); }   /* nothing between the customer and paying */
+      if (page === 'inbox' || /^\/(shop_payment|shop_cart|login|join|order)/.test(path)) { var fb = foot.querySelector('.fbx'); if (fb) fb.remove(); }   /* nothing between the customer and paying */
       var imFoot = document.getElementById('doz_footer_wrap');
       if (imFoot) imFoot.parentNode.insertBefore(foot, imFoot); else document.body.appendChild(foot);
       document.body.appendChild(ov);
@@ -75,7 +75,7 @@
         var main = el(r[1], 'fdp-main', { 'data-page': page });
         foot.parentNode.insertBefore(main, foot);
         var m = r[2][page] || {}; scripts.pre = m.pre || []; scripts.post = m.post || [];
-        if (page !== 'home') document.title = ({ brand: '바이오닷 이야기', story: '프롬디어펫 이야기', dog: '강아지', cat: '고양이', stick: '녹각스틱', mag: '디어 노트' })[page] + ' : 프롬디어펫';
+        if (page !== 'home') document.title = ({ brand: '바이오닷 이야기', story: '프롬디어펫 이야기', dog: '강아지', cat: '고양이', stick: '녹각스틱', mag: '디어 노트', inbox: '의견 보관함' })[page] + ' : 프롬디어펫';
       }
       if (prod) placeDetail(r[r.length - 1]);
       H.classList.add('fdp-ready'); window.__fdpReady = true;
