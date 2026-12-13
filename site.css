@@ -462,7 +462,7 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root .hx-jr{position:relative;padding:80px 0 28px}
 .fdp-root .hx-jr__t{padding:0 20px}
 .fdp-root .hx-jr__t h2{font-size:clamp(28px,7.8vw,38px)}
-.fdp-root .hx-jr__v{margin-top:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.fdp-root .hx-jr__v{margin-top:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
 .fdp-root .hx-jr__v::-webkit-scrollbar{display:none}
 .fdp-root .hx-jr__k{display:flex;gap:16px;padding:0 20px;width:max-content}
 .fdp-root .hx-jr__k article{flex:0 0 min(78vw,420px);display:flex;flex-direction:column;scroll-snap-align:start}
