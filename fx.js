@@ -41,6 +41,8 @@
       addEventListener('pointerup', () => { if (x0 === null) return; x0 = null; sec.style.scrollSnapType = ''; });
       sec.addEventListener('click', e => { if (Math.abs(sec.scrollLeft - s0) > 6 && e.pointerType !== 'touch') e.preventDefault(); }, true);
     });
+    /* the strips get their size only once this detail is in the page: give them their arrows now */
+    [100, 1200].forEach(t => setTimeout(() => window.__fdpScanStrips && window.__fdpScanStrips(), t));
     /* pentagon film: Korean labels follow the film's own label window (1.3s-5.7s) */
     root.querySelectorAll('.pk').forEach(fig => { const v = fig.querySelector('video'); if (!v) return;
       const sync = () => fig.classList.toggle('on', v.currentTime > 0.65 && v.currentTime < 4.3);

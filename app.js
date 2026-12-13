@@ -14,7 +14,7 @@
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     host.classList.add('hsb-host'); upd(); host.__hsb = upd; return upd;
   };
-  const items = sc => { const k = sc.children.length > 1 ? sc : (sc.firstElementChild || sc); return [...k.children].filter(x => x.offsetWidth); };
+  const items = sc => { const k = [...sc.children].find(c => c.children.length > 1 && c.scrollWidth > sc.clientWidth + 4) || (sc.children.length > 1 ? sc : (sc.firstElementChild || sc)); return [...k.children].filter(x => x.offsetWidth); };
   const strip = sc => {
     if (sc.dataset.hsb || sc.closest('.hsw') || sc.clientHeight < 60) return; sc.dataset.hsb = 1;
     const w = document.createElement('div'); w.className = 'hsw'; sc.parentNode.insertBefore(w, sc); w.appendChild(sc);
@@ -30,8 +30,8 @@
   const scan = () => document.querySelectorAll('.fdp-root *, .fdp *').forEach(e => {
     if (e.dataset.hsb || e.classList.contains('hsw')) return;
     const cs = getComputedStyle(e); if (!/auto|scroll/.test(cs.overflowX) || e.scrollWidth <= e.clientWidth + 4 || e.clientWidth < 100) return;
-    if (e.matches('textarea, pre, table, select')) return; strip(e); });
-  const boot = () => { scan(); [600, 1600, 3500].forEach(t => setTimeout(scan, t)); };
+    if (e.matches('textarea, pre, table, select') || e.closest('.swiper, .pv-deck')) return; strip(e); });
+  const boot = () => { scan(); [600, 1600, 3500, 6000, 9000].forEach(t => setTimeout(scan, t)); addEventListener('load', () => setTimeout(scan, 200)); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.__fdpScanStrips = scan;
 })();
