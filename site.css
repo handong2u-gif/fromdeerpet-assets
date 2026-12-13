@@ -940,8 +940,8 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 video::-webkit-media-controls-overlay-play-button{display:none!important}
 video::-webkit-media-controls{display:none!important}
 
-/* certificates: native sideways swipe that fits one iPhone screen (title, cards, bar, note) */
-.fdp .pv-cred{padding:28px 0 22px;--cw:clamp(168px,calc((100vh - 344px) / 1.4167),248px);--cw:clamp(168px,calc((100svh - 344px) / 1.4167),248px)}
+/* certificates: native sideways swipe that fits one iPhone screen (heading to bar between the 52px nav and the 72px buy bar) */
+.fdp .pv-cred{padding:28px 0 22px;--cw:clamp(140px,calc((100vh - 358px) / 1.4167),248px);--cw:clamp(140px,calc((100svh - 358px) / 1.4167),248px)}
 .fdp .pv-cred>.pv-h{font-size:clamp(28px,7.8vw,36px);line-height:1.22}
 .fdp .pv-cred .pv-line{margin-top:10px;font-size:15px;line-height:1.55}
 .fdp .pv-cred .fx-hs{margin-top:16px;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
