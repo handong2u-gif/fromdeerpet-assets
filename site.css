@@ -633,6 +633,65 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root .hx-sp.is-loop .hx-sp__l li{position:absolute;left:20px;right:20px;top:18px;opacity:0;transform:translateY(8px);transition:opacity .3s ease-out,transform .3s ease-out}
 .fdp-root .hx-sp.is-loop .hx-sp__l li.on{opacity:1;transform:none}
 .fdp-root .hx-mag__t .hx-mag__wm{font-size:44px;line-height:.9;font-weight:800;letter-spacing:-.06em;color:var(--ink);margin-bottom:14px;font-family:var(--sans)}
+.fdp-root .fbx{background:#fff;color:var(--ink);padding:64px 20px 56px;font-family:var(--sans)}
+.fdp-root .fbx h2{margin:0;font-size:clamp(32px,9vw,42px);line-height:1.17;font-weight:800;letter-spacing:-.05em;word-break:keep-all}
+.fdp-root .fbx h2 span{display:block}
+.fdp-root .fbx .fbx-lead{margin:16px 0 0;font-size:16px;line-height:1.65;color:var(--mute);letter-spacing:-.02em;word-break:keep-all}
+.fdp-root .fbx form{margin:0}
+.fdp-root .fbx .fbx-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fdp-root .fbx .fbx-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border:0;margin:30px 0 0;padding:0;min-width:0}
+.fdp-root .fbx .fbx-kinds label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;letter-spacing:-.04em;white-space:nowrap;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out,scale .15s ease-out}
+.fdp-root .fbx .fbx-kinds label:active{scale:.96}
+.fdp-root .fbx .fbx-kinds label.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fdp-root .fbx .fbx-kinds input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.fdp-root .fbx .fbx-kinds label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.fdp-root .fbx .fbx-box{margin-top:12px;background:var(--paper);border-radius:18px;border:1.5px solid transparent;transition:border-color .15s ease-out}
+.fdp-root .fbx .fbx-box:focus-within{border-color:var(--ink)}
+.fdp-root .fbx .fbx-box textarea{display:block;width:100%;min-height:132px;margin:0;padding:18px 18px 6px;border:0;outline:0;background:none;box-shadow:none;resize:none;font:400 16px/1.65 var(--sans);letter-spacing:-.02em;color:var(--ink);border-radius:18px;-webkit-appearance:none;appearance:none}
+.fdp-root .fbx .fbx-box textarea::placeholder,.fdp-root .fbx .fbx-nick input::placeholder{color:#6C7178;opacity:1}
+.fdp-root .fbx .fbx-tiles{display:flex;gap:8px;list-style:none;margin:0;padding:8px 14px 14px}
+.fdp-root .fbx .fbx-tiles li{position:relative;flex:none;width:76px;height:76px;margin:0;padding:0;border-radius:12px;list-style:none}
+.fdp-root .fbx .fbx-tile{overflow:hidden;background:#D3D6DA}
+.fdp-root .fbx .fbx-tile img,.fdp-root .fbx .fbx-tile video{display:block;width:100%;height:100%;object-fit:cover;margin:0;transition:opacity .2s ease-out}
+.fdp-root .fbx .fbx-tile.is-up img,.fdp-root .fbx .fbx-tile.is-up video,.fdp-root .fbx .fbx-tile.is-bad img,.fdp-root .fbx .fbx-tile.is-bad video{opacity:.45}
+.fdp-root .fbx .fbx-tile__bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ink);transform-origin:0 50%;transition:transform .2s linear}
+.fdp-root .fbx .fbx-tile__x{position:absolute;top:0;right:0;width:36px;height:36px;display:grid;place-items:center;border:0;padding:0;background:none;cursor:pointer}
+.fdp-root .fbx .fbx-tile__x svg{width:20px;height:20px;padding:4px;border-radius:50%;background:rgba(17,18,20,.82);stroke:#fff;stroke-width:1.6;fill:none;stroke-linecap:round;box-sizing:border-box}
+.fdp-root .fbx .fbx-tile__re{position:absolute;inset:0;border:0;padding:14px 0 0;background:none;font:700 13px/1.3 var(--sans);color:var(--ink);cursor:pointer}
+.fdp-root .fbx .fbx-add button{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed #A9AEB6;border-radius:12px;background:none;padding:0;color:var(--ink);font:500 12px/1.2 var(--sans);letter-spacing:-.03em;cursor:pointer;transition:scale .15s ease-out,background-color .15s ease-out}
+.fdp-root .fbx .fbx-add button:active{scale:.96}
+@media (hover:hover){.fdp-root .fbx .fbx-add button:hover{background:#fff}}
+.fdp-root .fbx .fbx-add svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}
+.fdp-root .fbx .fbx-file{display:none}
+.fdp-root .fbx .fbx-nick{display:flex;align-items:center;gap:14px;margin:8px 0 0;padding:0 18px;min-height:54px;background:var(--paper);border-radius:18px;border:1.5px solid transparent;font-weight:400;transition:border-color .15s ease-out}
+.fdp-root .fbx .fbx-nick:focus-within{border-color:var(--ink)}
+.fdp-root .fbx .fbx-nick span{flex:none;font-size:15px;font-weight:600;letter-spacing:-.03em}
+.fdp-root .fbx .fbx-nick input{flex:1;min-width:0;height:50px;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font:400 16px/1.4 var(--sans);letter-spacing:-.02em;color:var(--ink);-webkit-appearance:none;appearance:none}
+.fdp-root .fbx .fbx-cap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 0;padding:14px 18px;background:var(--paper);border-radius:18px}
+.fdp-root .fbx .fbx-cap img{width:113px;height:30px;background:#fff}
+.fdp-root .fbx .fbx-cap button{min-height:36px;border:0;background:none;padding:0 4px;font:500 14px/1 var(--sans);text-decoration:underline;text-underline-offset:3px;color:var(--ink);cursor:pointer}
+.fdp-root .fbx .fbx-cap input{flex:1 1 100%;height:48px;margin:0;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:400 16px/1 var(--sans);color:var(--ink)}
+.fdp-root .fbx .fbx-msg{margin:12px 2px 0;min-height:22px;font-size:14px;line-height:22px;font-weight:600;letter-spacing:-.02em;color:#C2410C}
+.fdp-root .fbx .fbx-go{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin:6px 0 0;padding:0;border:0;border-radius:16px;background:var(--ink);color:#fff;font:700 17px/1 var(--sans);letter-spacing:-.03em;cursor:pointer;transition:scale .15s ease-out,opacity .15s ease-out}
+.fdp-root .fbx .fbx-go:active{scale:.96}
+.fdp-root .fbx .fbx-go[aria-disabled=true]{opacity:.55;scale:1}
+.fdp-root .fbx button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fdp-root .fbx .fbx-note{margin:14px 2px 0;font-size:13px;line-height:1.6;color:var(--mute);letter-spacing:-.02em;word-break:keep-all}
+.fdp-root .fbx .fbx-ty{width:min(360px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;background:none;overflow:visible;color:var(--ink)}
+.fdp-root .fbx .fbx-ty::backdrop{background:rgba(11,12,13,.62)}
+.fdp-root .fbx .fbx-ty__card{position:relative;padding:0 20px 20px;border-radius:28px;background:#fff;text-align:center}
+.fdp-root .fbx .fbx-ty__pic{margin:0 -20px;aspect-ratio:1;overflow:hidden;border-radius:28px 28px 0 0;background:#DCE0E3}
+.fdp-root .fbx .fbx-ty__pic video,.fdp-root .fbx .fbx-ty__pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%;margin:0}
+.fdp-root .fbx .fbx-ty h3{margin:24px 0 0;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.05em}
+.fdp-root .fbx .fbx-ty p{margin:10px 0 22px;font-size:16px;line-height:1.6;color:var(--mute);letter-spacing:-.02em;word-break:keep-all}
+.fdp-root .fbx .fbx-ty__pop{position:absolute;left:50%;top:46%;width:0;height:0;pointer-events:none}
+.fdp-root .fbx .fbx-ty__pop i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);opacity:0}
+@media (prefers-reduced-motion:no-preference){.fdp-root .fbx .fbx-ty[open] .fbx-ty__card{animation:fbxCard .45s cubic-bezier(.2,0,0,1) both}
+.fdp-root .fbx .fbx-ty[open]::backdrop{animation:fbxFade .3s ease-out both}
+.fdp-root .fbx .fbx-ty[open] .fbx-ty__pop i{animation:fbxPop 1.25s cubic-bezier(.16,.8,.3,1) calc(.22s + var(--d)) both}}
+@keyframes fbxCard{from{opacity:0;transform:translateY(24px) scale(.98)}}
+@keyframes fbxFade{from{opacity:0}}
+@keyframes fbxPop{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 46px)) scale(1)}}
 .fdp-root[data-page=brand]{background:#0B0C0D;color:#EEF0F2}
 .fdp-root[data-page=brand] .k{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#7A8088;margin-bottom:14px}
 .fdp-root[data-page=brand] .ph{position:relative;overflow:hidden;aspect-ratio:9/16;background:#151618}
