@@ -214,7 +214,7 @@ if (hc) {
     if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); else if (inView) prog && prog.resume(); };
   hc.addEventListener('pointerup', up); hc.addEventListener('pointercancel', up);
   bars.forEach((b, j) => b.addEventListener('click', () => go(j, j > cur ? 1 : -1)));
-  window.__fdpArrows(hc, { prev: () => go(cur - 1, -1), next: () => go(cur + 1, 1), lp: '이전 장면', ln: '다음 장면' });
+  window.__fdpArrows(hc, { prev: () => go(cur - 1, -1), next: () => go(cur + 1, 1), lp: '이전 장면', ln: '다음 장면', at: () => { const l = hc.querySelector('.hlogo'), y = l ? l.getBoundingClientRect().top - hc.getBoundingClientRect().top : 0; return y > 120 ? Math.min(y - 44, hc.offsetHeight * .5) : hc.offsetHeight * .3; } });
   ScrollTrigger.create({ trigger: hc, start: 'top bottom', end: 'bottom top', onToggle: st => { inView = st.isActive; prog && (inView ? prog.resume() : prog.pause()); } });
   document.addEventListener('visibilitychange', () => prog && (document.hidden ? prog.pause() : inView && prog.resume()));
   /* first visit: the film settles first, the words come half a second later */
