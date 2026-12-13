@@ -639,7 +639,7 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root .fbx .fbx-lead{margin:16px 0 0;font-size:16px;line-height:1.65;color:var(--mute);letter-spacing:-.02em;word-break:keep-all}
 .fdp-root .fbx form{margin:0}
 .fdp-root .fbx .fbx-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.fdp-root .fbx .fbx-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border:0;margin:30px 0 0;padding:0;min-width:0}
+.fdp-root .fbx .fbx-kinds{display:grid;grid-template-columns:.86fr 1.04fr 1.34fr .9fr;gap:6px;border:0;margin:30px 0 0;padding:0;min-width:0}
 .fdp-root .fbx .fbx-kinds label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;letter-spacing:-.04em;white-space:nowrap;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out,scale .15s ease-out}
 .fdp-root .fbx .fbx-kinds label:active{scale:.96}
 .fdp-root .fbx .fbx-kinds label.on{background:var(--ink);border-color:var(--ink);color:#fff}
