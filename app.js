@@ -539,6 +539,12 @@ if (m) {
   m.addEventListener('click', () => { ov.style.visibility = 'visible'; lenis.stop(); tl.play(0); });
   ov.querySelector('.x').addEventListener('click', () => tl.reverse().then(() => { ov.style.visibility = 'hidden'; lenis.start(); }));
 }
+/* pins were created out of page order (hx-num before hx-sp), so a lower pin measured its start without the
+   spacer of the pin above it and covered the next section. Refresh in page order, now and once everything has loaded */
+const reorder = () => { if (!window.ScrollTrigger) return; ScrollTrigger.sort(); ScrollTrigger.refresh(); };
+reorder();
+addEventListener('load', reorder);
+setTimeout(reorder, 1800);
 })();
 
 /* deer growth film: DAY counter follows the video (keys filled after the edit is final) */
