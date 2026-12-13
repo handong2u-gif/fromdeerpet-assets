@@ -2,7 +2,7 @@
    Imweb keeps login, cart, checkout, orders and product options; this file only swaps the look.
    ?fdp=off turns it off for this browser (?fdp=on turns it back on). */
 (function () {
-  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@1fdcaaf0508b784fafc93cd5d1ff22b84a278043/';
+  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@a61fa39ef76c2c4324415500a9fe741e40694ca7/';
   var H = document.documentElement;
   var q = new URLSearchParams(location.search);
   try {
@@ -28,7 +28,7 @@
   function el(html, cls, attrs) { var d = document.createElement('div'); d.className = 'fdp-root ' + cls; if (attrs) for (var k in attrs) d.setAttribute(k, attrs[k]); d.innerHTML = html; return d; }
   function run(code) { var s = document.createElement('script'); s.textContent = code; document.body.appendChild(s); }
   function load(src) { return new Promise(function (ok) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = ok; document.body.appendChild(s); }); }
-  function refresh() { if (window.ScrollTrigger) { try { ScrollTrigger.refresh(); } catch (e) {} } }
+  function refresh() { if (window.ScrollTrigger) { try { ScrollTrigger.sort(); ScrollTrigger.refresh(); } catch (e) {} } }
 
   /* Lenis is not loaded on Imweb (Imweb has its own scroll handling); app.js gets a native-scroll stand-in */
   if (!window.Lenis) window.Lenis = function () {
