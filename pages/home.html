@@ -1,0 +1,125 @@
+<!-- hero carousel (Nothing): six slides, progress bars fill and hand over. 1 = brand film -> story page, 2-6 = one product each on the same winter stage.
+     season layer = class "season" on the section (snow canvas). Remove the class in January and the shop is back to normal. -->
+<section class="hc r916 season" aria-roledescription="carousel">
+  <div class="hs on dk" data-d="11.6">
+    <video src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/hero.mp4?v=3" poster="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/hero_poster.jpg?v=2" autoplay muted playsinline preload="auto"></video>
+    <div class="shade"></div>
+    <div class="txt">
+      <img class="hlogo" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/logo_w.png" alt="from deer Pet">
+      <div class="k"><span class="kd"></span>PRE-CARE</div>
+      <h1>신나게 뛰어놀 때부터<br>챙겨 주세요</h1>
+      <p>프리-케어는<br>생후 3개월부터 먹여도 돼요</p>
+      <a class="pill" href="/?p=story">프롬디어펫 알아보기</a>
+    </div>
+  </div>
+  <div class="hs">
+    <img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/hc_da.jpg?v=4" alt="프리-케어 DA2.2 병과 니트 담요">
+    <div class="txt">
+      <span class="tags in"><i class="t">강아지용</i></span>
+      <div class="k">강아지 관절 · DA2.2</div>
+      <h2>녹각칼슘을<br>2.2% 넣었어요</h2>
+      <p>강아지용 소프트츄 180g</p>
+      <a class="pill dk" href="/shop_view/?idx=6">제품 보기</a>
+    </div>
+  </div>
+  <div class="hs">
+    <img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/hc_dv.jpg?v=3" alt="프리-케어 DV2.2 병과 니트 담요">
+    <div class="txt">
+      <span class="tags in"><i class="t">강아지용</i></span>
+      <div class="k">강아지 면역 · DV2.2</div>
+      <h2>뉴질랜드 녹용과<br>초유를 넣었어요</h2>
+      <p>녹용효소농축분말 2.2% · 초유 2%</p>
+      <a class="pill dk" href="/shop_view/?idx=5">제품 보기</a>
+    </div>
+  </div>
+  <div class="hs">
+    <img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/hc_dacat.jpg?v=3" alt="고양이용 프리-케어 DA2.2 병과 스푼">
+    <div class="txt">
+      <span class="tags in"><i class="t">고양이용</i></span>
+      <div class="k">고양이 관절 · DA2.2</div>
+      <h2>밥 위에<br>솔솔 뿌려 주세요</h2>
+      <p>고양이용 파우더 80g · 녹각칼슘 2.2%</p>
+      <a class="pill dk" href="/shop_view/?idx=7">제품 보기</a>
+    </div>
+  </div>
+  <div class="hs">
+    <img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/hc_dvcat.jpg?v=3" alt="고양이용 프리-케어 DV2.2 병과 스푼">
+    <div class="txt">
+      <span class="tags in"><i class="t">고양이용</i></span>
+      <div class="k">고양이 면역 · DV2.2</div>
+      <h2>고양이에게도<br>녹용을 챙겨 주세요</h2>
+      <p>고양이용 파우더 80g · 녹용효소농축분말 2.2%</p>
+      <a class="pill dk" href="/shop_view/?idx=8">제품 보기</a>
+    </div>
+  </div>
+  <div class="hs">
+    <img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/hc_k9.jpg?v=5" alt="투명한 병에 담긴 녹각스틱">
+    <div class="txt">
+      <span class="tags in"><i class="t">품절</i><i class="t">강아지용</i></span>
+      <div class="k">강아지 간식 · 녹각스틱</div>
+      <h2>사슴뿔 그대로,<br>오래오래 즐겨요</h2>
+      <p>중·대형견용 · 녹각 막대 60g</p>
+      <a class="pill dk" href="/?p=stick">제품 보기</a>
+    </div>
+  </div>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="hbars" role="tablist"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+</section>
+
+<!-- reviews: real 구매평 only (export 2025.03–2026.11, 104 reviews, all 5 stars). verbatim excerpts, IDs masked.
+     left out: the one review written for a free product, and reviews that claim an effect on illness (feed advertising rules).
+     two rows loop in opposite directions (GSAP horizontalLoop helper); scrolling speeds them up and turns them; holding a finger stops them -->
+<section class="rvm">
+  <div class="rvh"><div class="k">구매평</div><h2>영양제인 줄은<br>모르고 먹어요</h2><p class="rvs">별점 5점 구매평 104건에서 그대로 옮겼어요</p></div>
+  <div class="mq ph"><div class="mqt"><figure><img src="https://phinf.pstatic.net/checkout.phinf/20260611_45/17811567645068KlKn_PNG/EAB480ECA08820EC9881EC9691ECA09C.png?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>ls** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20260323_270/1774230537221IIJLK_JPEG/1000008323.jpg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>ki** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20260414_158/1776177661804fkTIY_JPEG/IMG_3335.jpeg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>dl** 님</figcaption></figure><figure><img src="https://cdn-optimized.imweb.me/upload/S20241001548666367a1b8/30834ab10e980.jpeg?w=600" alt="" referrerpolicy="no-referrer"><figcaption>신민** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20260325_280/1774431003383KqS2D_JPEG/IMG_3228.jpeg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>gk** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20250327_276/1743067151560MmVmq_PNG/4.png?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>my** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20250401_267/1743509760059uN1qo_JPEG/1000012095.jpg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>qw** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20260324_299/1774315948496wNeFJ_JPEG/EC9881EC9691ECA09C1.jpg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>ls** 님</figcaption></figure><figure><img src="https://cdn-optimized.imweb.me/upload/S20241001548666367a1b8/0362b9c7c112f.jpeg?w=600" alt="" referrerpolicy="no-referrer"><figcaption>문화** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20250330_109/1743303243666Ox66F_JPEG/1000116046.jpg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>00** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20260318_236/1773825912076Vfdt6_JPEG/30128.jpg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>mt** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20250411_122/17443623879640CCYc_JPEG/IMG_3746.jpeg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>ch** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20260328_253/1774664190861KpM7B_JPEG/IMG_7842.jpeg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>tk** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20250401_56/1743470157619SFJVG_JPEG/IMG_0768.jpeg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>gy** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20250418_180/1744938260478fkbx9_GIF/616579518.gif?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>qu** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20250408_156/17441169801939rp6S_JPEG/1000097273.jpg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>dm** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20250326_69/1742947061096zzh1x_JPEG/IMG_2021.jpeg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>su** 님</figcaption></figure><figure><img src="https://phinf.pstatic.net/checkout.phinf/20260322_68/1774185125372jdrdg_JPEG/IMG_7605.jpeg?type=w640" alt="" referrerpolicy="no-referrer"><figcaption>su** 님</figcaption></figure></div></div>
+  <div class="mq qt"><div class="mqt"><blockquote><p>“밥도 잘 안먹고 간식도 까다롭게 가리는 애라, 안먹을까봐 걱정했는데 냄새 몇번 맡더니 바로 먹어요! ㅋㅋ”</p><cite>bu** 님 · DA2.2</cite></blockquote><blockquote><p>“매일 밥에 뿌려주고 있어요”</p><cite>ir** 님 · DA2.2 for cats · 한 달 사용</cite></blockquote><blockquote><p>“열자마자 자기껀줄 알고 달려와서 진정 시키느라 혼났네요 🐶ㅎㅎ”</p><cite>신민** 님 · DV2.2</cite></blockquote><blockquote><p>“간식으로 인식하면서 너무 좋아하고 잘먹고있어어요! 감자의 최애 간식입니당ㅎㅎ”</p><cite>5g** 님 · DV2.2 · 한 달 사용</cite></blockquote><blockquote><p>“첫째가 14살되면서 입맛이 아주 까다로운데 너무 잘먹어서 좋았어요”</p><cite>tk** 님 · DV2.2</cite></blockquote><blockquote><p>“맨날 싸우는애들인데 영양제를 무슨 간식인 줄 알고 먹어요”</p><cite>td** 님 · DA2.2 for cats</cite></blockquote><blockquote><p>“아무리 좋은 영양제라도 안먹으면 속상한데 잘먹어 좋네요”</p><cite>4l** 님 · DV2.2 · 한 달 사용</cite></blockquote><blockquote><p>“상자 벗기기도 전부터 코 들이박고 난리난리ㅎㅎ”</p><cite>dl** 님 · DA2.2</cite></blockquote><blockquote><p>“올해 18살 댕댕이 간식으로 선택한건데 잘 먹어서 좋습니다.”</p><cite>pk** 님 · DV2.2 · 한 달 사용</cite></blockquote><blockquote><p>“뜯기전부터 난리가나서 통핥고 꺼내먹으려고 해서 깜짝놀랏어요”</p><cite>문화** 님 · DV2.2</cite></blockquote><blockquote><p>“녹용이라 뭔가 향이 강할 것 같아서 혹시나 안 먹으면 어쩌지 걱정했는데 괜한 걱정이었네용ㅋㅋㅋ”</p><cite>su** 님 · DV2.2</cite></blockquote><blockquote><p>“우리냥이가너무잘먹어욤ㅎㅎ”</p><cite>fl** 님 · DV2.2 for cats · 한 달 사용</cite></blockquote><blockquote><p>“에미는 녹용을 못먹어봤지만 믿고 먹이고 있어요👍”</p><cite>ji** 님 · DA2.2</cite></blockquote><blockquote><p>“우리쁘니가 너무 잘먹고있어요. 또 한통 주문하려구요”</p><cite>se** 님 · DV2.2 · 한 달 사용</cite></blockquote></div></div>
+</section>
+
+<!-- pet grid: pinned one-screen wall, faces change with scroll -->
+<section class="pg" id="grid"><div class="pgs">
+  <div class="pgt"><div class="k">주는 법</div><h2>강아지는 손바닥에 올려 주고,<br>고양이는 밥 위에 솔솔 뿌려요</h2></div>
+  <div class="pgg">
+    <figure><img class="a" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_00.jpg" alt=""><img class="b" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_04.jpg" alt=""></figure>
+    <figure><img class="a" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_09.jpg" alt=""><img class="b" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_05.jpg?v=3" alt=""></figure>
+    <figure><img class="a" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_01.jpg" alt=""><img class="b" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_11.jpg" alt=""></figure>
+    <figure><img class="a" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_02.jpg" alt=""><img class="b" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_06.jpg" alt=""></figure>
+    <figure><img class="a" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_10.jpg" alt=""><img class="b" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_07.jpg" alt=""></figure>
+    <figure><img class="a" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_03.jpg" alt=""><img class="b" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/g_08.jpg" alt=""></figure>
+  </div>
+</div></section>
+
+<!-- shop by category: four squares, the antler stick marked as a first release -->
+<section class="shop">
+  <h2>어떤 영양제를 찾으세요?</h2>
+  <div class="cats">
+    <a href="/shop_view/?idx=6"><span class="tags"><i class="t">강아지용</i></span><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/c_da.jpg" alt="프리-케어 DA2.2"><span class="l">강아지 관절</span></a>
+    <a href="/shop_view/?idx=5"><span class="tags"><i class="t">강아지용</i></span><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/c_dv.jpg" alt="프리-케어 DV2.2"><span class="l">강아지 면역</span></a>
+    <a href="/?p=cat"><span class="tags"><i class="t">고양이용</i></span><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/c_cats.jpg" alt="프리-케어 for cats 2종"><span class="l">고양이</span></a>
+    <a href="/?p=stick"><span class="tags"><i class="t">품절</i><i class="t">강아지용</i></span><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/c_k9.jpg?v=5" alt="녹각스틱"><span class="l">녹각스틱</span></a>
+  </div>
+</section>
+
+<!-- story: real footage -->
+<section class="full r916 deer" style="margin-top:44px">
+  <video class="grow" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/deer.mp4?v=8" poster="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/deer_poster.jpg?v=7" autoplay muted loop playsinline preload="auto"></video>
+  <div class="day" aria-hidden="true"><span class="dn">01일</span><i class="db"><b></b></i><span>60</span></div>
+  <div class="shade"></div>
+  <div class="txt">
+    <div class="k">원료</div>
+    <h2>사슴뿔은<br>해마다 새로 자라요</h2>
+    <p>뉴질랜드와 러시아 알타이에서는 사슴을 넓은 목장에 풀어 키워요. 그 사슴에게서 얻은 녹용과 녹각을 써요. 40년째 사슴 원료를 다뤄 온 회사가 연구하고 만들어요.</p>
+  </div>
+</section>
+
+<!-- last stop before the footer: owner's-POV poster asks, the two taps under it answer ("which jar is mine?") -->
+<section class="full light r916 poster" style="margin-top:8px">
+  <video class="bg" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/pov.mp4?v=2" poster="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/h_pov.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-label="손바닥에 올린 츄를 향해 달려와 멈추는 진돗개"></video>
+  <div class="tshade"></div>
+  <div class="ptx"><div class="k">제품 찾기</div><h2>우리 아이도<br>시작해 볼까요?</h2></div>
+</section>
+<section class="pick">
+  <div class="pq"><span>누가 먹나요?</span><div class="seg" data-k="who"><button class="on" data-v="dog">강아지</button><button data-v="cat">고양이</button></div></div>
+  <div class="pq"><span>어디를 챙길까요?</span><div class="seg" data-k="what"><button class="on" data-v="da">관절</button><button data-v="dv">면역</button></div></div>
+  <a class="res" href="/shop_view/?idx=6"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/p_da.jpg" alt=""><div class="rt"><span class="tags in"><i class="t">강아지용</i></span><div class="nm">프리-케어 DA2.2</div><div class="sub">관절 · 소프트츄 180g</div><div class="pr"><span class="off">25%</span>39,000원</div></div><span class="go">›</span></a>
+  <p class="rq"></p>
+</section>

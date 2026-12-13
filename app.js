@@ -1,0 +1,351 @@
+/* two-tap finder (works without motion too) */
+(function(){
+const pick = document.querySelector('.pick'); if (!pick) return;
+const P = {
+  'dog-da': ['/shop_view/?idx=6', 'p_da.jpg', '강아지용', '프리-케어 DA2.2', '관절 · 소프트츄 180g', '39,000원'],
+  'dog-dv': ['/shop_view/?idx=5', 'p_dv.jpg', '강아지용', '프리-케어 DV2.2', '면역 · 소프트츄 180g', '49,000원',
+             '“열자마자 자기껀줄 알고 달려와서 진정 시키느라 혼났네요 🐶ㅎㅎ”<cite>신민** 님 · 실제 구매평</cite>'],
+  'cat-da': ['/shop_view/?idx=7', 'p_dacat.jpg', '고양이용', 'DA2.2 for cats', '관절 · 파우더 80g', '59,000원'],
+  'cat-dv': ['/shop_view/?idx=8', 'p_dvcat.jpg', '고양이용', 'DV2.2 for cats', '면역 · 파우더 80g', '69,000원'] };
+const st = { who: 'dog', what: 'da' }, res = pick.querySelector('.res'), rq = pick.querySelector('.rq');
+const fill = () => { const d = P[st.who + '-' + st.what]; res.href = d[0];
+  res.querySelector('img').src = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/' + d[1]; res.querySelector('.t').textContent = d[2];
+  res.querySelector('.nm').textContent = d[3]; res.querySelector('.sub').textContent = d[4];
+  res.querySelector('.pr').innerHTML = '<span class="off">25%</span>' + d[5]; rq.innerHTML = d[6] || ''; };
+pick.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
+  seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); st[seg.dataset.k] = b.dataset.v;
+  if (!window.gsap || location.hash === '#static') return fill();
+  gsap.timeline().to([res, rq], { opacity: 0, y: 8, duration: 0.16, ease: 'power2.in', onComplete: fill })
+    .to([res, rq], { opacity: 1, y: 0, duration: 0.42, ease: 'power3.out' });
+}));
+})();
+
+/* prototype motion: Lenis smooth scroll + GSAP ScrollTrigger. ?static skips everything (for screenshots) */
+(function(){
+if (location.hash === '#static' || !window.gsap) return;
+document.documentElement.classList.add('js');
+gsap.registerPlugin(ScrollTrigger);
+
+const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+
+/* links between prototype pages */
+const go = (sel, url) => document.querySelectorAll(sel).forEach(e => { e.style.cursor = 'pointer'; e.addEventListener('click', () => location.href = url); });
+go('.nav .logo', '/'); go('.nav .ic .c, .btns .c', '/shop_cart'); go('.nav .ic .u', '/shop_mypage');
+go('.head a', '/dog'); go('.buycard .go, .btns .b:not(.off)', '/shop_cart'); go('.lnk', '/?p=brand');
+/* each product card goes to its own page (matched by the picture it shows) */
+const PAGE = { da: '/shop_view/?idx=6', dv: '/shop_view/?idx=5', dacat: '/shop_view/?idx=7', dvcat: '/shop_view/?idx=8', k9: '/?p=stick' };
+const pageOf = el => { const im = el.querySelector('img'); const m = im && im.getAttribute('src').match(/(?:p|hc)_(dacat|dvcat|da|dv|k9)\./); return m && PAGE[m[1]]; };
+document.querySelectorAll('.card').forEach(c => { const u = pageOf(c); if (u) { c.style.cursor = 'pointer'; c.addEventListener('click', () => location.href = u); } });
+
+/* list filter chips: 전체 / 관절 / 면역 / 녹각스틱 (12/12, were dead spans) */
+const KIND = { da: '관절', dacat: '관절', dv: '면역', dvcat: '면역', k9: '녹각스틱' };
+const kindOf = el => { const im = el.querySelector('img'); const m = im && im.getAttribute('src').match(/(?:p|hc)_(dacat|dvcat|da|dv|k9)\./); return m && KIND[m[1]]; };
+document.querySelectorAll('.chips').forEach(ch => ch.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const f = b.classList.contains('on') && b.dataset.f !== 'all' ? 'all' : b.dataset.f;
+  ch.querySelectorAll('button').forEach(x => { const on = x.dataset.f === f; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  const shown = [];
+  document.querySelectorAll('.card').forEach(c => { const k = kindOf(c); if (!k) return; const hide = f !== 'all' && k !== f; c.classList.toggle('hid', hide); if (!hide) shown.push(c); });
+  if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.fromTo(shown, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .3, ease: 'power2.out', stagger: .05, clearProps: 'transform' });
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}));
+
+/* nav: hides while scrolling down, returns on the way up */
+const nav = document.querySelector('.nav'); let last = 0;
+/* nav stays put (user 12/12): no hide-on-scroll */
+
+/* hero carousel (Nothing): bars fill with time and hand over. Picture first, then words:
+   the next slide wipes in from the side (0.9s expo.inOut) while its picture settles from 1.08,
+   and only once the wipe is mostly open do the kicker, the headline lines and the button follow, 100ms apart */
+const hc = document.querySelector('.hc');
+if (hc) {
+  const S = [...hc.querySelectorAll('.hs')], bars = [...hc.querySelectorAll('.hbars i')], fills = bars.map(b => b.querySelector('b'));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = i => parseFloat(S[i].dataset.d) || 5.5;
+  const media = s => s.querySelector('img, video');
+  let cur = 0, prog = null, busy = false, inView = true, lines = S.map(s => [s.querySelector('h1, h2')]);
+  const theme = i => hc.classList.toggle('ondk', S[i].classList.contains('dk'));
+  const textIn = (s, at) => {
+    const t = s.querySelector('.txt'), k = t.querySelectorAll('.hlogo, .tags, .k'), rest = [...t.querySelectorAll('p, .pill')], L = lines[S.indexOf(s)];
+    const soft = { opacity: 0, y: 12, filter: 'blur(4px)' };
+    const tl = gsap.timeline({ delay: at });
+    tl.fromTo(k, soft, { opacity: 1, y: 0, filter: 'blur(0px)', duration: RM ? .2 : .3, ease: 'power2.out' }, 0)
+      .fromTo(L, { yPercent: RM ? 0 : 105, opacity: RM ? 0 : 1 }, { yPercent: 0, opacity: 1, duration: .8, ease: 'expo.out', stagger: .08 }, .1)
+      .fromTo(rest, soft, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .3, ease: 'power2.out', stagger: .1 }, .1 + L.length * .08 + .25);
+    return tl;
+  };
+  const run = i => {
+    prog && prog.kill();
+    fills.forEach((f, j) => gsap.set(f, { scaleX: j < i ? 1 : 0 }));
+    prog = gsap.to(fills[i], { scaleX: 1, duration: DUR(i), ease: 'none', onComplete: () => go(i + 1, 1) });
+    if (!inView || document.hidden) prog.pause();
+  };
+  const go = (n, dir) => {
+    n = (n + S.length) % S.length; if (n === cur || busy) return; busy = true;
+    dir = dir || (n > cur ? 1 : -1);
+    const a = S[cur], b = S[n], mb = media(b), ma = media(a);
+    gsap.set(b.querySelectorAll('.txt > *'), { opacity: 0 }); gsap.set(b.querySelectorAll('.txt > h1, .txt > h2'), { opacity: 1 });
+    gsap.set(lines[n], { yPercent: 105 });
+    b.classList.add('on'); gsap.set(b, { zIndex: 2 }); gsap.set(a, { zIndex: 1 });
+    if (mb.tagName === 'VIDEO') { mb.currentTime = 0; mb.play().catch(() => {}); }
+    cur = n;
+    const tl = gsap.timeline({ onComplete: () => {
+      a.classList.remove('on'); gsap.set([a, ma], { clearProps: 'transform,filter,zIndex,clipPath' });
+      if (ma.tagName === 'VIDEO') ma.pause(); busy = false; } });
+    if (RM) tl.fromTo(b, { opacity: 0 }, { opacity: 1, duration: .4 }, 0);
+    else tl.fromTo(b, { clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0%)', duration: .9, ease: 'expo.inOut' }, 0)
+      .fromTo(mb, { scale: 1.08, xPercent: dir * 8 }, { scale: 1, xPercent: 0, duration: 1.4, ease: 'expo.out' }, .08)
+      .fromTo(a, { xPercent: 0, filter: 'brightness(1)' }, { xPercent: -dir * 14, filter: 'brightness(.7)', duration: .9, ease: 'expo.inOut' }, 0);
+    tl.call(() => theme(n), null, .4);
+    textIn(b, RM ? .2 : .55);
+    run(n);
+  };
+  /* swipe, hold to pause, tap a bar */
+  let x0 = null, t0 = 0;
+  hc.addEventListener('pointerdown', e => { if (e.target.closest('.pill, .hbars')) return; x0 = e.clientX; t0 = Date.now(); prog && prog.pause(); });
+  const up = e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); else if (inView) prog && prog.resume(); };
+  hc.addEventListener('pointerup', up); hc.addEventListener('pointercancel', up);
+  bars.forEach((b, j) => b.addEventListener('click', () => go(j, j > cur ? 1 : -1)));
+  ScrollTrigger.create({ trigger: hc, start: 'top bottom', end: 'bottom top', onToggle: st => { inView = st.isActive; prog && (inView ? prog.resume() : prog.pause()); } });
+  document.addEventListener('visibilitychange', () => prog && (document.hidden ? prog.pause() : inView && prog.resume()));
+  /* first visit: the film settles first, the words come half a second later */
+  const intro = () => {
+    if (window.SplitText) { gsap.registerPlugin(SplitText);
+      lines = S.map(s => SplitText.create(s.querySelector('h1, h2'), { type: 'lines', mask: 'lines', linesClass: 'ln' }).lines); }
+    S.forEach((s, i) => { if (i) gsap.set(s.querySelectorAll('.txt > *'), { opacity: 0 }); });
+    gsap.set(S[0].querySelectorAll('.txt .hlogo, .txt .tags, .txt .k, .txt p, .txt .pill'), { opacity: 0 }); gsap.set(lines[0], { yPercent: 105 });
+    if (!RM) gsap.fromTo(media(S[0]), { scale: 1.04 }, { scale: 1, duration: 1.2, ease: 'power2.out' });
+    theme(0); textIn(S[0], RM ? 0 : .5); run(0);
+  };
+  document.fonts ? document.fonts.ready.then(intro) : intro();
+
+  /* season layer: sparse snow, three depths; the nearest flakes are soft out-of-focus discs */
+  const cv = hc.querySelector('.snow');
+  if (cv && hc.classList.contains('season') && !RM) {
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, F = [];
+    const size = () => { const r = hc.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+    const mk = (y) => { const z = Math.random(), L = z < .62 ? 0 : z < .9 ? 1 : 2;
+      return { L, x: Math.random() * W, y: y ?? -20, r: [.7 + Math.random() * .8, 1.4 + Math.random() * 1.1, 5 + Math.random() * 6][L],
+        vy: [11, 22, 38][L] * (.75 + Math.random() * .5), sw: 6 + Math.random() * 14, ph: Math.random() * 6.28, fq: .3 + Math.random() * .5,
+        a: [.75, .7, .16][L] * (.6 + Math.random() * .4) }; };
+    size(); F = Array.from({ length: 52 }, () => mk(Math.random() * H)); addEventListener('resize', size);
+    let tp = performance.now();
+    const draw = now => {
+      const dt = Math.min(.05, (now - tp) / 1000); tp = now;
+      if (inView && !document.hidden) {
+        ctx.clearRect(0, 0, W, H);
+        F.forEach((f, i) => {
+          f.y += f.vy * dt; f.ph += f.fq * dt; const x = f.x + Math.sin(f.ph) * f.sw;
+          if (f.y > H + 20) F[i] = mk();
+          if (f.L < 2) { ctx.globalAlpha = f.a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.283); ctx.fill(); }
+          else { const g = ctx.createRadialGradient(x, f.y, 0, x, f.y, f.r); g.addColorStop(0, 'rgba(255,255,255,' + f.a + ')'); g.addColorStop(.6, 'rgba(255,255,255,' + f.a * .55 + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.283); ctx.fill(); }
+        });
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+}
+
+/* choreography (12/11): loud sections and quiet sections.
+   quiet = Nothing's own grammar: things are simply there, a 0.3s fade on cubic-bezier(.4,0,.2,1), nothing travels.
+   stage = picture first, words after: the frame opens, then kicker, headline lines (Osmo: yPercent 110, .8s expo.out, .08 apart), then the rest 100ms apart (better-motion). followers never overtake the lead. */
+const NE = 'cubic-bezier(.4,0,.2,1)', RMQ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const soft = { opacity: 0, y: 12, filter: 'blur(4px)' }, sharp = { opacity: 1, y: 0, filter: 'blur(0px)', duration: .3, ease: 'power2.out' };
+let SPLIT = h => [h];
+const words = (box, at, trig) => {           // kicker -> headline lines -> the rest
+  const h = box.querySelector('h1, h2'), first = [...box.querySelectorAll(':scope > .tags, :scope > .k')];
+  const rest = [...box.children].filter(c => c !== h && !first.includes(c));
+  const L = h ? SPLIT(h) : [];
+  gsap.set(first.concat(rest), { opacity: 0 }); if (L.length) gsap.set(L, { yPercent: 110 });
+  const tl = gsap.timeline({ paused: true, delay: at || 0 });
+  if (first.length) tl.to(first, { ...sharp, startAt: soft }, 0);
+  if (L.length) tl.to(L, { yPercent: 0, duration: .8, ease: 'expo.out', stagger: .08 }, .1);
+  if (rest.length) tl.to(rest, { ...sharp, startAt: soft, stagger: .1 }, .1 + L.length * .08 + .25);
+  if (trig) ScrollTrigger.create({ trigger: trig, start: 'top 72%', once: true, onEnter: () => tl.play() });
+  return tl;
+};
+const quiet = el => gsap.from(el, { opacity: 0, duration: .3, ease: NE, scrollTrigger: { trigger: el, start: 'top 85%' } });
+const choreo = () => {
+  if (window.SplitText) { gsap.registerPlugin(SplitText); SPLIT = h => SplitText.create(h, { type: 'lines', mask: 'lines', linesClass: 'ln' }).lines; }
+  /* quiet sections */
+  gsap.utils.toArray('.rvh, .shop h2, .pick, .sec, .head').forEach(quiet);
+  /* pet wall title: the faces lead, the words follow once the wall has risen */
+  const pgt = document.querySelector('.pgt'); if (pgt) words(pgt, .15, document.querySelector('.pg'));
+  /* stage: deer film. the frame opens from a smaller window as it rises (scrubbed), the words wait for it */
+  gsap.utils.toArray('.full.deer').forEach(sec => {
+    if (!RMQ) gsap.fromTo(sec, { clipPath: 'inset(9% 5% 9% 5% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1.5 } });
+    const tl = words(sec.querySelector('.txt'));
+    ScrollTrigger.create({ trigger: sec, start: 'top 30%', once: true, onEnter: () => tl.play() });
+  });
+  /* stage: closing poster. the words wait for the dog to arrive at the palm (first play), then stay */
+  const po = document.querySelector('.poster');
+  if (po) {
+    const v = po.querySelector('video'), tl = words(po.querySelector('.ptx'));
+    let armed = false;
+    ScrollTrigger.create({ trigger: po, start: 'top 60%', once: true, onEnter: () => {
+      if (RMQ) return tl.play();
+      v.currentTime = 0; v.play().catch(() => {}); armed = true; } });
+    v.addEventListener('timeupdate', () => { if (armed && v.currentTime >= 3.6) { armed = false; tl.play(); } });
+  }
+  /* other generic text blocks on inner pages keep one staged grammar */
+  gsap.utils.toArray('.full:not(.fr):not(.deer):not(.poster) .txt, .rev, .ptitle, .pinfo').forEach(el => words(el, 0, el));
+};
+document.fonts ? document.fonts.ready.then(choreo) : choreo();
+
+/* pet wall: one screen holds still while the faces arrive, then change */
+const pg = document.querySelector('.pg');
+if (pg) {
+  const figs = gsap.utils.toArray('.pgg figure');
+  const order = [0, 3, 1, 5, 2, 4];
+  const A = order.map(i => figs[i]), B = [4, 1, 5, 0, 3, 2].map(i => figs[i].querySelector('.b'));
+  /* first faces arrive while the wall is still rising into view */
+  gsap.timeline({ scrollTrigger: { trigger: pg, start: 'top 80%', end: 'top top', scrub: 0.5 } })
+    .from(A, { clipPath: 'inset(100% 0 0 0)', duration: 1, ease: 'power2.out', stagger: 0.18 }, 0)
+    .from(A.map(f => f.querySelector('.a')), { scale: 1.18, duration: 1.3, ease: 'none', stagger: 0.18 }, 0);
+  /* pinned: hold, then the second faces replace them, hold */
+  gsap.timeline({ scrollTrigger: { trigger: pg, start: 'top top', end: 'bottom bottom', scrub: 0.5 } })
+    .to({}, { duration: 0.5 })
+    .to(B, { clipPath: 'inset(0% 0 0 0)', duration: 1, ease: 'power2.inOut', stagger: 0.2 })
+    .from(B, { scale: 1.12, duration: 1.3, ease: 'none', stagger: 0.2 }, '<')
+    .to({}, { duration: 0.6 });
+}
+
+/* product tiles stack: each one settles under the next and steps back */
+gsap.utils.toArray('.stack .full').forEach((t, i, all) => {
+  const nx = all[i + 1]; if (!nx) return;
+  gsap.fromTo(t, { scale: 1, filter: 'brightness(1)' }, { scale: 0.92, filter: 'brightness(.5)', ease: 'none', immediateRender: false,
+    scrollTrigger: { trigger: nx, scrub: true, invalidateOnRefresh: true,
+      start: () => 'top ' + (parseFloat(getComputedStyle(t).top) + t.offsetHeight) + 'px',
+      end: () => 'top ' + parseFloat(getComputedStyle(nx).top) + 'px' } });
+});
+
+/* full-bleed images settle from a slight zoom as they pass (scale only, on the img) */
+gsap.utils.toArray('.full:not(.fr):not(.stack .full) > img').forEach(img => {
+  gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none',
+    scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+});
+/* cards in rails/grids */
+gsap.utils.toArray('.rail, .grid').forEach(r => gsap.from(r.children, { opacity: 0, duration: .3, ease: NE, stagger: .05, scrollTrigger: { trigger: r, start: 'top 88%' } }));
+/* shop squares: the two columns pass at different speeds (Codrops Sticky Grid: alternate columns travel opposite ways) */
+gsap.utils.toArray('.cats').forEach(r => { if (RMQ) return; [...r.children].forEach((c, i) =>
+  gsap.fromTo(c, { y: i % 2 ? 56 : 8 }, { y: i % 2 ? -24 : -8, ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: 1.2 } })); });
+
+
+/* reviews: GSAP's seamless horizontalLoop helper (gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop),
+   driven like GreenSock's scroll-velocity marquee demo (codepen GreenSock/GRwePYw): scroll speeds the rows up and turns them */
+function horizontalLoop(items, config) {
+  items = gsap.utils.toArray(items); config = config || {};
+  const tl = gsap.timeline({ repeat: config.repeat, paused: config.paused, defaults: { ease: 'none' },
+      onReverseComplete: () => tl.totalTime(tl.rawTime() + tl.duration() * 100) }),
+    length = items.length, startX = items[0].offsetLeft, widths = [], xPercents = [],
+    pps = (config.speed || 1) * 100, snap = config.snap === false ? v => v : gsap.utils.snap(config.snap || 1);
+  gsap.set(items, { xPercent: (i, el) => { const w = widths[i] = parseFloat(gsap.getProperty(el, 'width', 'px'));
+    xPercents[i] = snap(parseFloat(gsap.getProperty(el, 'x', 'px')) / w * 100 + gsap.getProperty(el, 'xPercent')); return xPercents[i]; } });
+  gsap.set(items, { x: 0 });
+  const last = items[length - 1];
+  const totalWidth = last.offsetLeft + xPercents[length - 1] / 100 * widths[length - 1] - startX + last.offsetWidth * gsap.getProperty(last, 'scaleX') + (parseFloat(config.paddingRight) || 0);
+  items.forEach((item, i) => {
+    const curX = xPercents[i] / 100 * widths[i], distanceToStart = item.offsetLeft + curX - startX,
+      distanceToLoop = distanceToStart + widths[i] * gsap.getProperty(item, 'scaleX');
+    tl.to(item, { xPercent: snap((curX - distanceToLoop) / widths[i] * 100), duration: distanceToLoop / pps }, 0)
+      .fromTo(item, { xPercent: snap((curX - distanceToLoop + totalWidth) / widths[i] * 100) },
+        { xPercent: xPercents[i], duration: (curX - distanceToLoop + totalWidth - curX) / pps, immediateRender: false }, distanceToLoop / pps);
+  });
+  tl.progress(1, true).progress(0, true);
+  return tl;
+}
+const rvm = document.querySelector('.rvm');
+if (rvm && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const rows = [...rvm.querySelectorAll('.mq')].map((mq, i) => {
+    const kids = [...mq.querySelector('.mqt').children];
+    const tl = horizontalLoop(kids, { repeat: -1, speed: i ? 0.42 : 0.55, paddingRight: 8 });
+    const base = i ? -1 : 1; tl.timeScale(base);
+    let held = false, sp;
+    mq.addEventListener('pointerdown', () => { held = true; sp && sp.kill(); gsap.to(tl, { timeScale: 0, duration: 0.35, overwrite: true }); });
+    const go = () => { if (!held) return; held = false; gsap.to(tl, { timeScale: base * dir, duration: 0.8, overwrite: true }); };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => mq.addEventListener(ev, go));
+    return { tl, base, get held() { return held; } };
+  });
+  let dir = 1, sp;
+  ScrollTrigger.create({ trigger: rvm, start: 'top bottom', end: 'bottom top', onUpdate: self => {
+    dir = self.direction; const v = Math.min(Math.abs(self.getVelocity()) / 400, 5);
+    rows.forEach(r => { if (r.held) return;
+      gsap.timeline({ overwrite: true }).to(r.tl, { timeScale: r.base * dir * (1 + v), duration: 0.2 })
+        .to(r.tl, { timeScale: r.base * dir, duration: 1.4, ease: 'power2.out' }, '+=0.25'); });
+  } });
+  rows.forEach(r => ScrollTrigger.create({ trigger: rvm, start: 'top bottom', end: 'bottom top',
+    onToggle: s => s.isActive ? r.tl.play() : r.tl.pause() }));
+}
+
+/* product page: pinned full-screen sequence, frames cross-fade with scroll (Nothing PDP) */
+const seq = document.querySelector('.seqwrap');
+if (seq) {
+  const fr = gsap.utils.toArray('.seqwrap .fr');
+  const tl = gsap.timeline({ scrollTrigger: { trigger: seq, start: 'top top', end: '+=' + (fr.length * 90) + '%', pin: true, scrub: 0.6 } });
+  fr.forEach((f, i) => {
+    const img = f.querySelector('img'), txt = f.querySelector('.txt');
+    if (i > 0) tl.fromTo(f, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1, ease: 'power2.inOut' }, '>');
+    if (img) tl.fromTo(img, { scale: 1.1 }, { scale: 1, duration: 1.6, ease: 'none' }, i ? '<' : 0);
+    if (txt && i > 0) tl.from(txt.children, { y: 30, opacity: 0, duration: 0.6, stagger: 0.1 }, '<0.3');
+  });
+}
+
+/* menu: panel wipes down from the nav, links follow */
+const m = document.querySelector('.nav .ic .m');
+if (m) {
+  const ov = document.createElement('div');
+  ov.className = 'ov';
+  ov.innerHTML = '<div class="menu"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fe08cad8af74cb08df1511ad76c73a5ab9525c4d/img/logo_k.png" alt="" class="ml"><span class="x">✕</span><div class="big"><a href="/dog">강아지<span>03</span></a><a href="/?p=cat">고양이<span>02</span></a><a href="/?p=story">프롬디어펫 이야기<span>브랜드</span></a></div><div class="org"><div class="k">만든 곳</div><a href="/?p=brand">바이오닷<span>녹용·녹각 40년</span></a></div><div class="small"><a href="/shop_cart">장바구니</a><a href="/shop_mypage">로그인</a><a href="/shop_mypage">주문 배송 조회</a></div><div class="cs">고객센터 1899-4862<br>평일 09:00–18:00 · 주말과 공휴일은 쉬어요</div></div>';
+  (document.querySelector('.fdp-root.fdp-ovroot') || document.body).appendChild(ov);
+  const tl = gsap.timeline({ paused: true })
+    .fromTo(ov, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.55, ease: 'expo.inOut' })
+    .fromTo(ov.querySelectorAll('.big a'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power3.out' }, '-=0.2')
+    .fromTo(ov.querySelectorAll('.small > *, .cs'), { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.03 }, '-=0.3');
+  m.style.cursor = 'pointer';
+  m.addEventListener('click', () => { ov.style.visibility = 'visible'; lenis.stop(); tl.play(0); });
+  ov.querySelector('.x').addEventListener('click', () => tl.reverse().then(() => { ov.style.visibility = 'hidden'; lenis.start(); }));
+}
+})();
+
+/* deer growth film: DAY counter follows the video (keys filled after the edit is final) */
+(() => {
+  const v = document.querySelector('video.grow'); if (!v) return;
+  const dn = document.querySelector('.day .dn'), bar = document.querySelector('.day .db b');
+  const K = window.DEER_KEYS || [[0, 1], [1, 60]];   // [fraction of the growth span, day]
+  const span = window.DEER_SPAN || [0, 1];            // growth runs between these seconds
+  const tick = () => {
+    const d = v.duration || 1, a = span[0], b = span[1] > 1 ? span[1] : d;
+    let f = Math.min(1, Math.max(0, (v.currentTime - a) / (b - a))), day = 1;
+    for (let i = 1; i < K.length; i++) if (f <= K[i][0]) { const p = (f - K[i-1][0]) / (K[i][0] - K[i-1][0]); day = Math.round(K[i-1][1] + p * (K[i][1] - K[i-1][1])); break; } else day = K[i][1];
+    dn.textContent = String(day).padStart(2, '0') + '일'; bar.style.width = (f * 100) + '%';
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+
+
+/* product page: gallery counter, quantity (works without gsap) */
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.2 });
+  document.querySelectorAll('video[autoplay]').forEach(v => io.observe(v));
+  document.querySelectorAll('.gal').forEach(g => {
+    const s = g.querySelector('.gs'), c = g.querySelector('.cnt'); if (!s || !c) return;
+    const n = String(s.children.length).padStart(2, '0');
+    s.addEventListener('scroll', () => { c.textContent = String(Math.round(s.scrollLeft / s.clientWidth) + 1).padStart(2, '0') + ' / ' + n; }, { passive: true });
+  });
+  document.querySelectorAll('.qty').forEach(q => {
+    const p = +q.dataset.price, n = q.querySelector('.n'), t = q.querySelector('.tot'); let k = 1;
+    const set = v => { k = Math.max(1, Math.min(99, v)); n.textContent = k; t.textContent = (p * k).toLocaleString('ko-KR') + '원'; };
+    q.querySelector('.mi').addEventListener('click', () => set(k - 1));
+    q.querySelector('.pl').addEventListener('click', () => set(k + 1));
+  });
+})();
