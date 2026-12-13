@@ -732,6 +732,9 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root[data-page=mag] .mg-iss{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding:9px 0;border-top:1.5px solid #111214;border-bottom:1px solid #C5C9CE;font:500 11px/1.4 var(--mono);color:#2E3136;letter-spacing:0}
 .fdp-root[data-page=mag] .mg-hd h1{font-size:clamp(28px,8vw,38px);line-height:1.2;font-weight:800;letter-spacing:-.05em;margin-top:26px}
 .fdp-root[data-page=mag] .mg-from{text-align:right;margin-top:10px}
+.fdp-root[data-page=mag] .mg-to{font:500 13px/1.3 var(--sans);letter-spacing:-.01em}
+.fdp-root[data-page=mag] .mg-iss span{white-space:nowrap}
+.fdp-root[data-page=mag] .mg-iss .ko{font:600 12px/1.4 var(--sans);letter-spacing:-.01em}
 .fdp-root[data-page=mag] .mg-feat{display:block;position:relative;margin:0 12px;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;aspect-ratio:4/5;background:#222}
 .fdp-root[data-page=mag] .mg-feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fdp-root[data-page=mag] .mg-feat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.28) 35%,rgba(0,0,0,.6) 65%,rgba(0,0,0,.72))}
