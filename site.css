@@ -612,6 +612,14 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root .hsbw>.eat__rail~.hsb--n{right:4px}
 .fdp-root .hx-jr__k img{transform:translate3d(-7.5%,0,0);will-change:transform}
 @media (hover:hover){.fdp-root .hsb:not(:disabled):hover{background:#fff}}
+.fdp-root .hc .hs.bd{background:var(--bd)}
+.fdp-root .hc .hs.bd>img{bottom:auto;height:calc(100% - 214px);object-position:50% 40%}
+.fdp-root .hc .hs.bd .txt{bottom:34px}
+.fdp-root .hc .hs.bd .tags.in{margin:0 0 6px}
+.fdp-root .hc .hs.bd .k{margin-bottom:6px}
+.fdp-root .hc .hs.bd h2{font-size:26px}
+.fdp-root .hc .hs.bd .pill{margin-top:12px;height:34px}
+.fdp-root .hc .hs.bd.dk .pill.dk{background:#fff;color:var(--ink)}
 .fdp-root[data-page=brand]{background:#0B0C0D;color:#EEF0F2}
 .fdp-root[data-page=brand] .k{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#7A8088;margin-bottom:14px}
 .fdp-root[data-page=brand] .ph{position:relative;overflow:hidden;aspect-ratio:9/16;background:#151618}
@@ -1212,6 +1220,8 @@ video::-webkit-media-controls{display:none!important}
 .fdp .pv-meta li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;background:var(--paper);font-size:14px;line-height:1.2;color:var(--ink)}
 .fdp .pv-meta span{font-size:12px;color:var(--mute)}
 .fdp .pv-ship{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+.fdp .pv-mag__close.pv-mag__ng .m{aspect-ratio:3/2;max-height:none}
+.fdp .pv-mag__close.pv-mag__ng figcaption p{font-size:clamp(22px,6vw,26px)}
 
 
 /* ---- production overrides: the prototype's phone body becomes a centered column ---- */
