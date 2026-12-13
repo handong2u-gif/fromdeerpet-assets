@@ -1,4 +1,4 @@
-<!-- fromdeerpet renewal 2026-12. off: ?fdp=off  on: ?fdp=on  preview: ?fdp=preview -->
+<!-- fromdeerpet renewal 2026-12. off: ?fdp=off  on: ?fdp=on -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
 html.fdp-chrome #doz_header_wrap,html.fdp-chrome #doz_footer_wrap,html.fdp-chrome #mobile_slide_menu_wrap{display:none!important}
@@ -11,12 +11,11 @@ html.fdp-chrome .shop_view_body{max-height:none!important;height:auto!important;
 <script>
 (function(){try{
 var q=location.search,H=document.documentElement;
-if(q.indexOf('fdp=preview')>-1)localStorage.setItem('fdp_preview','1');
-if(q.indexOf('fdp=off')>-1){localStorage.removeItem('fdp_preview');localStorage.setItem('fdp_off','1')}
+var off=false;
+try{if(q.indexOf('fdp=off')>-1)localStorage.setItem('fdp_off','1');
 if(q.indexOf('fdp=on')>-1)localStorage.removeItem('fdp_off');
-var MODE='live';
-var on=(MODE==='live'||localStorage.getItem('fdp_preview')==='1')&&localStorage.getItem('fdp_off')!=='1';
-if(!on||/^\/admin/.test(location.pathname))return;
+off=localStorage.getItem('fdp_off')==='1'}catch(e){off=q.indexOf('fdp=off')>-1} /* storage can be blocked: the site must still open */
+if(off||/^\/admin/.test(location.pathname))return;
 H.classList.add('fdp-chrome');
 var p=location.pathname.replace(/\/+$/,'')||'/',s=new URLSearchParams(q),own=false;
 s.forEach(function(v,k){if(!/^(p|fdp|ref|from|source|srsltid|.*clid|g[bw]raid|wbraid|igshid?|NaPm|_gl|_ga|(utm|n|na|nt|fb|gad|hsa|mc|kakao|af|airbridge)_.*)$/i.test(k))own=true});
