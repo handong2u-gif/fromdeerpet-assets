@@ -1265,6 +1265,10 @@ video::-webkit-media-controls{display:none!important}
 .fdp .pv-sf__card{animation:pvSfIn .3s ease-out both}
 }
 @keyframes pvSfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fdp .pv-safe__qa{margin-top:40px}
+.fdp .pv-safe__qa p{font-size:15px;line-height:1.7;color:var(--ink);padding:0 0 18px;margin:0}
+.fdp .pv-safe__qa sup{font-size:10px;color:var(--mute);margin-left:2px;font-family:var(--mono)}
+.fdp .pv-safe__note{margin:18px 0 0;font-size:11px;line-height:1.55;color:var(--mute)}
 
 
 /* ---- production overrides: the prototype's phone body becomes a centered column ---- */
