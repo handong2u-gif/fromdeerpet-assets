@@ -940,6 +940,17 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 video::-webkit-media-controls-overlay-play-button{display:none!important}
 video::-webkit-media-controls{display:none!important}
 
+/* certificates: native sideways swipe that fits one iPhone screen (title, cards, bar, note) */
+.fdp .pv-cred{padding:40px 0 32px;--cw:clamp(188px,calc((100vh - 399px) / 1.4167 + 24px),248px);--cw:clamp(188px,calc((100svh - 399px) / 1.4167 + 24px),248px)}
+.fdp .pv-cred .pv-line{margin-top:12px}
+.fdp .pv-cred .fx-hs{margin-top:20px;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.fdp .pv-cred .fx-hs__track{padding:0 calc(50% - var(--cw) / 2);gap:10px}
+.fdp .pv-cred .fx-hs__card{will-change:transform}
+.fdp .pv-doc{flex:0 0 var(--cw);width:var(--cw)}
+.fdp .pv-doc .m{padding:12px}
+.fdp .pv-doc .cap{min-height:84px;padding:12px 14px 14px;gap:6px}
+.fdp .pv-cred .pv-note{margin-top:16px}
+
 
 /* ---- production overrides: the prototype's phone body becomes a centered column ---- */
 .fdp-root{width:100%!important;max-width:480px;margin:0 auto!important;box-shadow:none!important;position:relative;font-family:var(--sans);color:var(--ink)}

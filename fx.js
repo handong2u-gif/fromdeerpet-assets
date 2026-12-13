@@ -23,6 +23,24 @@
     /* videos: play only in view, always muted, always looping */
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? VG.play(e.target) : e.target.pause()), { rootMargin: '120px' });
     root.querySelectorAll('video').forEach(v => { VG.fix(v); v.loop = true; v.setAttribute('loop', ''); io.observe(v); });
+    /* sideways strip (certificates): native swipe with snap, no pin. The centred card is full size,
+       its neighbours shrink and dim with their distance from the centre; the bar follows the swipe. */
+    root.querySelectorAll('.fx-hs').forEach(sec => {
+      const cards = [...sec.querySelectorAll('.fx-hs__card')], bar = sec.querySelector('.fx-hs__bar i');
+      let raf = 0;
+      const upd = () => { raf = 0; const sr = sec.getBoundingClientRect(), c = sr.width / 2, max = sec.scrollWidth - sec.clientWidth;
+        cards.forEach(cd => { const r = cd.getBoundingClientRect(); const d = Math.min(1, Math.abs(r.left + r.width / 2 - sr.left - c) / (r.width + 12));
+          cd.style.transform = `scale(${(1 - .1 * d).toFixed(3)})`; cd.style.opacity = (1 - .55 * d).toFixed(3); });
+        if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.max(.06, sec.scrollLeft / max).toFixed(3) : 1})`; };
+      const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
+      sec.addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); upd();
+      /* mouse: drag sideways like a finger */
+      let x0 = null, s0 = 0;
+      sec.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; x0 = e.clientX; s0 = sec.scrollLeft; sec.style.scrollSnapType = 'none'; });
+      addEventListener('pointermove', e => { if (x0 !== null) sec.scrollLeft = s0 - (e.clientX - x0); });
+      addEventListener('pointerup', () => { if (x0 === null) return; x0 = null; sec.style.scrollSnapType = ''; });
+      sec.addEventListener('click', e => { if (Math.abs(sec.scrollLeft - s0) > 6 && e.pointerType !== 'touch') e.preventDefault(); }, true);
+    });
     /* pentagon film: Korean labels follow the film's own label window (1.3s-5.7s) */
     root.querySelectorAll('.pk').forEach(fig => { const v = fig.querySelector('video'); if (!v) return;
       const sync = () => fig.classList.toggle('on', v.currentTime > 0.65 && v.currentTime < 4.3);
@@ -124,18 +142,6 @@
           .from(sh, { opacity: 0, duration: .3 }, .6)
           .from(cap, { yPercent: 40, autoAlpha: 0, duration: .3 }, .7)
           .to({}, { duration: .25 });
-      });
-
-      /* 3. horizontal strip inside a pinned section (containerAnimation) */
-      $$('.fx-hs').forEach(sec => {
-        const track = sec.querySelector('.fx-hs__track'), bar = sec.querySelector('.fx-hs__bar i');
-        const dist = () => Math.max(0, track.scrollWidth - sec.clientWidth);
-        if (dist() < 40) return;
-        gsap.set(sec, { overflowX: 'hidden', scrollSnapType: 'none' });
-        const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec.parentElement, start: 'top top', end: () => '+=' + dist() * 1.1,
-          pin: true, scrub: .5, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => bar && gsap.set(bar, { scaleX: s.progress }) } });
-        sec.querySelectorAll('.fx-hs__card').forEach(c => gsap.fromTo(c, { scale: .88, opacity: .4 }, { scale: 1, opacity: 1, ease: 'none',
-          scrollTrigger: { trigger: c, containerAnimation: tw, start: 'left right', end: 'left 45%', scrub: true } }));
       });
 
       /* 4. dot-matrix numbers: wait at 0, then roll up to the label value when the number reaches mid-screen.
