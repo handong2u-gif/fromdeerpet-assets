@@ -9,7 +9,7 @@ const P = {
   'cat-dv': ['/shop_view/?idx=8', 'p_dvcat.jpg', '고양이용', 'DV2.2 for cats', '면역 · 파우더 80g', '69,000원', '', 4] };
 const st = { who: 'dog', what: 'da' }, res = pick.querySelector('.res'), rq = pick.querySelector('.rq');
 const fill = () => { const d = P[st.who + '-' + st.what]; res.href = d[0];
-  res.querySelector('img').src = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@58bec62e9902ff6840e074a059d617febc5ef18a/img/' + d[1]; res.querySelector('.t').textContent = d[2];
+  res.querySelector('img').src = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@PENDING/img/' + d[1]; res.querySelector('.t').textContent = d[2];
   res.querySelector('.nm').textContent = d[3]; res.querySelector('.sub').textContent = d[4];
   res.querySelector('.pr').innerHTML = '<span class="off">25%</span>' + d[5]; rq.innerHTML = d[6] || ''; const rt = res.querySelector('.rate'); if (rt) rt.textContent = '★ 5.0 (' + d[7] + ')'; };
 pick.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
@@ -489,7 +489,7 @@ const m = document.querySelector('.nav .ic .m');
 if (m) {
   const ov = document.createElement('div');
   ov.className = 'ov';
-  ov.innerHTML = '<div class="menu"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@58bec62e9902ff6840e074a059d617febc5ef18a/img/logo_k.png" alt="" class="ml"><span class="x">✕</span><div class="big"><a href="/dog">강아지<span>03</span></a><a href="/?p=cat">고양이<span>02</span></a><a href="/?p=story">프롬디어펫 이야기<span>브랜드</span></a><a href="/?p=mag">매거진<span>08</span></a></div><div class="org"><div class="k">만든 곳</div><a href="/?p=brand">바이오닷<span>녹용·녹각 40년</span></a></div><div class="small"><a href="/shop_cart">장바구니</a><a href="/shop_mypage">로그인</a><a href="/shop_mypage">주문 배송 조회</a></div><div class="cs"><b>5만 원 이상 사면 배송비가 무료예요</b><br>고객센터 1899-4862<br>평일 09:00–18:00 · 주말과 공휴일은 쉬어요</div></div>';
+  ov.innerHTML = '<div class="menu"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@PENDING/img/logo_k.png" alt="" class="ml"><span class="x">✕</span><div class="big"><a href="/dog">강아지<span>03</span></a><a href="/?p=cat">고양이<span>02</span></a><a href="/?p=story">프롬디어펫 이야기<span>브랜드</span></a><a href="/?p=mag">매거진<span>08</span></a></div><div class="org"><div class="k">만든 곳</div><a href="/?p=brand">바이오닷<span>녹용·녹각 40년</span></a></div><div class="small"><a href="/shop_cart">장바구니</a><a href="/shop_mypage">로그인</a><a href="/shop_mypage">주문 배송 조회</a></div><div class="cs"><b>5만 원 이상 사면 배송비가 무료예요</b><br>고객센터 1899-4862<br>평일 09:00–18:00 · 주말과 공휴일은 쉬어요</div></div>';
   (document.querySelector('.fdp-root.fdp-ovroot') || document.body).appendChild(ov);
   const tl = gsap.timeline({ paused: true })
     .fromTo(ov, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.55, ease: 'expo.inOut' })
