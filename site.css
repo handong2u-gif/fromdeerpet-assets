@@ -961,6 +961,7 @@ video::-webkit-media-controls{display:none!important}
 .fdp-root.fdp-ovroot{position:static;height:0;max-width:none;background:none}
 .fdp-root.fdp-footroot{background:var(--paper)}
 .fdp-root.fdp-detail{max-width:none;background:var(--paper)}
+@media (max-width:767px){.fdp-root.fdp-detail{margin-left:-15px!important;margin-right:-15px!important;width:auto!important}}
 .fdp-root{overflow:visible!important;overflow-x:clip!important}
 .fdp-root a{color:inherit;transition:none}
 .fdp-root h1,.fdp-root h2,.fdp-root h3,.fdp-root h4{font-family:var(--sans)}
