@@ -9,7 +9,7 @@ const P = {
   'cat-dv': ['/shop_view/?idx=8', 'p_dvcat.jpg', '고양이용', 'DV2.2 for cats', '면역 · 파우더 80g', '69,000원', '', 4] };
 const st = { who: 'dog', what: 'da' }, res = pick.querySelector('.res'), rq = pick.querySelector('.rq');
 const fill = () => { const d = P[st.who + '-' + st.what]; res.href = d[0];
-  res.querySelector('img').src = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fcf103090beec3a5a9852366bdba3e94f4a6d6fe/img/' + d[1]; res.querySelector('.t').textContent = d[2];
+  res.querySelector('img').src = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@PENDING/img/' + d[1]; res.querySelector('.t').textContent = d[2];
   res.querySelector('.nm').textContent = d[3]; res.querySelector('.sub').textContent = d[4];
   res.querySelector('.pr').innerHTML = '<span class="off">25%</span>' + d[5]; rq.innerHTML = d[6] || ''; const rt = res.querySelector('.rate'); if (rt) rt.textContent = '★ 5.0 (' + d[7] + ')'; };
 pick.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
@@ -464,9 +464,14 @@ if (sp && !RMQ) {
   const v = sp.querySelector('video'), li = [...sp.querySelectorAll('.hx-sp__l li')];
   sp.classList.add('is-pin'); li[0].classList.add('on');
   let ok = false, want = 0, cur = 0, primed = false;
-  const load = () => { if (v.getAttribute('src')) return; v.preload = 'auto'; v.src = v.dataset.src; v.load(); };
+  /* fetched whole into a blob: always seekable (no Range support needed), and the seek never waits on the network */
+  let asked = false;
+  const load = () => { if (asked) return; asked = true; v.preload = 'auto';
+    fetch(v.dataset.src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { v.src = URL.createObjectURL(b); v.load(); })
+      .catch(() => { v.src = v.dataset.src; v.load(); }); };
   v.addEventListener('loadeddata', () => { ok = true; });
-  const prime = () => { load(); if (primed) return; primed = true; const p = v.play(); p && p.then(() => v.pause()).catch(() => {}); };
+  const prime = () => { load(); if (primed || !v.getAttribute('src')) return; primed = true; const p = v.play(); p && p.then(() => v.pause()).catch(() => {}); };
+  v.addEventListener('loadeddata', () => { if (!primed && ScrollTrigger.isInViewport(sp)) prime(); });
   ScrollTrigger.create({ trigger: sp, start: 'top 160%', onEnter: load });
   ScrollTrigger.create({ trigger: sp, start: 'top top', end: '+=220%', pin: true, anticipatePin: 1, onEnter: prime, onEnterBack: prime,
     onUpdate: s => { want = s.progress; const k = s.progress < .34 ? 0 : s.progress < .64 ? 1 : 2; li.forEach((x, j) => x.classList.toggle('on', j === k)); } });
@@ -484,7 +489,7 @@ const m = document.querySelector('.nav .ic .m');
 if (m) {
   const ov = document.createElement('div');
   ov.className = 'ov';
-  ov.innerHTML = '<div class="menu"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@fcf103090beec3a5a9852366bdba3e94f4a6d6fe/img/logo_k.png" alt="" class="ml"><span class="x">✕</span><div class="big"><a href="/dog">강아지<span>03</span></a><a href="/?p=cat">고양이<span>02</span></a><a href="/?p=story">프롬디어펫 이야기<span>브랜드</span></a><a href="/?p=mag">매거진<span>08</span></a></div><div class="org"><div class="k">만든 곳</div><a href="/?p=brand">바이오닷<span>녹용·녹각 40년</span></a></div><div class="small"><a href="/shop_cart">장바구니</a><a href="/shop_mypage">로그인</a><a href="/shop_mypage">주문 배송 조회</a></div><div class="cs"><b>5만 원 이상 사면 배송비가 무료예요</b><br>고객센터 1899-4862<br>평일 09:00–18:00 · 주말과 공휴일은 쉬어요</div></div>';
+  ov.innerHTML = '<div class="menu"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@PENDING/img/logo_k.png" alt="" class="ml"><span class="x">✕</span><div class="big"><a href="/dog">강아지<span>03</span></a><a href="/?p=cat">고양이<span>02</span></a><a href="/?p=story">프롬디어펫 이야기<span>브랜드</span></a><a href="/?p=mag">매거진<span>08</span></a></div><div class="org"><div class="k">만든 곳</div><a href="/?p=brand">바이오닷<span>녹용·녹각 40년</span></a></div><div class="small"><a href="/shop_cart">장바구니</a><a href="/shop_mypage">로그인</a><a href="/shop_mypage">주문 배송 조회</a></div><div class="cs"><b>5만 원 이상 사면 배송비가 무료예요</b><br>고객센터 1899-4862<br>평일 09:00–18:00 · 주말과 공휴일은 쉬어요</div></div>';
   (document.querySelector('.fdp-root.fdp-ovroot') || document.body).appendChild(ov);
   const tl = gsap.timeline({ paused: true })
     .fromTo(ov, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.55, ease: 'expo.inOut' })
