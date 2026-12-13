@@ -1,3 +1,41 @@
+/* sideways controls (12/13 user: "좌우로 스크롤링하는 모든 컨텐츠에는 좌우에 동그라미 화살표가 떠 있어야").
+   __fdpArrows(host, {prev, next, can, at}) puts a round ← → pair on host; strips with overflow-x are found and wrapped. */
+(() => {
+  if (window.__fdpArrows) return;
+  const svg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  window.__fdpArrows = (host, o) => {
+    if (host.__hsb) return host.__hsb;
+    const mk = (c, lab, d, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hsb hsb--' + c; b.setAttribute('aria-label', lab); b.innerHTML = svg(d);
+      ['pointerdown', 'pointerup', 'touchstart'].forEach(t => b.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+      b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); fn(); upd(); setTimeout(upd, 450); }); host.appendChild(b); return b; };
+    const upd = () => { const c = o.can ? o.can() : [1, 1]; p.disabled = !c[0]; n.disabled = !c[1];
+      const y = o.at && o.at(); if (y != null) p.style.top = n.style.top = y + 'px'; };
+    const p = mk('p', o.lp || '이전', 'M14.5 6l-6 6 6 6', o.prev), n = mk('n', o.ln || '다음', 'M9.5 6l6 6-6 6', o.next);
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    host.classList.add('hsb-host'); upd(); host.__hsb = upd; return upd;
+  };
+  const items = sc => { const k = sc.children.length > 1 ? sc : (sc.firstElementChild || sc); return [...k.children].filter(x => x.offsetWidth); };
+  const strip = sc => {
+    if (sc.dataset.hsb || sc.closest('.hsw') || sc.clientHeight < 60) return; sc.dataset.hsb = 1;
+    const w = document.createElement('div'); w.className = 'hsw'; sc.parentNode.insertBefore(w, sc); w.appendChild(sc);
+    const step = () => { const it = items(sc); return it.length > 1 ? Math.abs(it[1].getBoundingClientRect().left - it[0].getBoundingClientRect().left) : sc.clientWidth * .8; };
+    const upd = window.__fdpArrows(w, {
+      prev: () => sc.scrollBy({ left: -step(), behavior: 'smooth' }), next: () => sc.scrollBy({ left: step(), behavior: 'smooth' }),
+      can: () => [sc.scrollLeft > 4, sc.scrollLeft < sc.scrollWidth - sc.clientWidth - 4],
+      at: () => { const m = sc.querySelector('img, video, figure, canvas'); if (!m || !m.offsetHeight) return w.offsetHeight / 2;
+        const r = m.getBoundingClientRect(); return r.top - w.getBoundingClientRect().top + r.height / 2; } });
+    let raf = 0; sc.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd); sc.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', upd, { once: true }));
+  };
+  const scan = () => document.querySelectorAll('.fdp-root *, .fdp *').forEach(e => {
+    if (e.dataset.hsb || e.classList.contains('hsw')) return;
+    const cs = getComputedStyle(e); if (!/auto|scroll/.test(cs.overflowX) || e.scrollWidth <= e.clientWidth + 4 || e.clientWidth < 100) return;
+    if (e.matches('textarea, pre, table, select')) return; strip(e); });
+  const boot = () => { scan(); [600, 1600, 3500].forEach(t => setTimeout(scan, t)); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.__fdpScanStrips = scan;
+})();
+
 /* two-tap finder (works without motion too) */
 (function(){
 const pick = document.querySelector('.pick'); if (!pick) return;
@@ -5,7 +43,7 @@ const P = {
   'dog-da': ['/shop_view/?idx=6', 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@da8d0c98549ded29e4b2e6863c1220bf35a327cf/img/p_da.jpg', '강아지용', '프리-케어 DA2.2', '관절 · 소프트츄 180g', '39,000원', '', 31],
   'dog-dv': ['/shop_view/?idx=5', 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@da8d0c98549ded29e4b2e6863c1220bf35a327cf/img/p_dv.jpg', '강아지용', '프리-케어 DV2.2', '면역 · 소프트츄 180g', '49,000원',
              '“열자마자 자기껀줄 알고 달려와서 진정 시키느라 혼났네요 🐶ㅎㅎ”<cite>신민** 님 · 실제 구매평</cite>', 64],
-  'cat-da': ['/shop_view/?idx=7', 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@da8d0c98549ded29e4b2e6863c1220bf35a327cf/img/p_dacat.jpg', '고양이용', 'DA2.2 for cats', '관절 · 파우더 80g', '59,000원', '', 5],
+  'cat-da': ['/shop_view/?idx=7', 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@4ccf2fc08231354b542e20d58621d674ae161e7c/img/p_dacat.jpg', '고양이용', 'DA2.2 for cats', '관절 · 파우더 80g', '59,000원', '', 5],
   'cat-dv': ['/shop_view/?idx=8', 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@da8d0c98549ded29e4b2e6863c1220bf35a327cf/img/p_dvcat.jpg', '고양이용', 'DV2.2 for cats', '면역 · 파우더 80g', '69,000원', '', 4] };
 const st = { who: 'dog', what: 'da' }, res = pick.querySelector('.res'), rq = pick.querySelector('.rq');
 const fill = () => { const d = P[st.who + '-' + st.what]; res.href = d[0];
@@ -27,7 +65,7 @@ pick.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => 
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-eat]').forEach(sec => {
     const tabs = [...sec.querySelectorAll('.eat__rail button')], st = sec.querySelector('.eat__st'), v = st.querySelector('video');
-    const bars = [...st.querySelectorAll('.eat__bars b')], tag = st.querySelector('.eat__tag'), cap = st.querySelector('.eat__cap');
+    const bars = [...st.querySelectorAll('.eat__bars b')], cap = st.querySelector('.eat__cap');
     const snd = st.querySelector('.eat__snd'), rail = sec.querySelector('.eat__rail');
     if (!tabs.length || !v) return;
     let i = 0, vis = false, go = !RM, held = false, timer = 0;
@@ -40,7 +78,6 @@ pick.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => 
       bars.forEach((b, k) => { b.style.transform = 'scaleX(' + (k < i ? 1 : 0) + ')'; });
       if (v.getAttribute('src') !== d.src) { v.poster = d.poster; v.src = d.src; }
       else v.currentTime = 0;
-      tag.textContent = d.tag;
       cap.querySelector('b').textContent = d.p; cap.querySelector('span').textContent = d.l;
       if (cap.tagName === 'A') cap.href = d.href;
       cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
@@ -67,6 +104,7 @@ pick.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => 
       const on = v.muted; v.muted = !on; snd.setAttribute('aria-pressed', on ? 'true' : 'false');
       snd.querySelector('span').textContent = on ? '소리 끄기' : '소리 켜기'; start(); play();
     });
+    window.__fdpArrows(st, { prev: () => { start(); show(i - 1); }, next: () => { start(); show(i + 1); }, lp: '이전 영상', ln: '다음 영상' });
     sec.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { start(); show(i + 1); } else if (e.key === 'ArrowLeft') { start(); show(i - 1); } });
     if (RM) sec.classList.add('is-idle');
     show(0, false);
@@ -171,11 +209,12 @@ if (hc) {
   };
   /* swipe, hold to pause, tap a bar */
   let x0 = null, t0 = 0;
-  hc.addEventListener('pointerdown', e => { if (e.target.closest('.pill, .hbars')) return; x0 = e.clientX; t0 = Date.now(); prog && prog.pause(); });
+  hc.addEventListener('pointerdown', e => { if (e.target.closest('.pill, .hbars, .hsb')) return; x0 = e.clientX; t0 = Date.now(); prog && prog.pause(); });
   const up = e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); else if (inView) prog && prog.resume(); };
   hc.addEventListener('pointerup', up); hc.addEventListener('pointercancel', up);
   bars.forEach((b, j) => b.addEventListener('click', () => go(j, j > cur ? 1 : -1)));
+  window.__fdpArrows(hc, { prev: () => go(cur - 1, -1), next: () => go(cur + 1, 1), lp: '이전 장면', ln: '다음 장면' });
   ScrollTrigger.create({ trigger: hc, start: 'top bottom', end: 'bottom top', onToggle: st => { inView = st.isActive; prog && (inView ? prog.resume() : prog.pause()); } });
   document.addEventListener('visibilitychange', () => prog && (document.hidden ? prog.pause() : inView && prog.resume()));
   /* first visit: the film settles first, the words come half a second later */
@@ -398,21 +437,22 @@ if (wp) {
     if (k !== undefined) { e.preventDefault(); user = true; set(k); } });
 }
 
-/* the road: seven stops travel sideways while the page holds; each picture drifts slower than its frame */
+/* the road: seven stops in a sideways strip the finger (or the round arrows) moves; no pin, so nothing
+   rides over the next section (12/13 user: "갑자기 튀어나와서 뒤에 컨텐츠 다 가리고"). Each picture drifts slower than its card. */
 const jr = document.querySelector('.hx-jr');
 if (jr) {
   const v = jr.querySelector('.hx-jr__v'), k = jr.querySelector('.hx-jr__k'), A = [...k.children],
     c = jr.querySelector('.hx-jr__b .c'), bar = jr.querySelector('.hx-jr__b b'), n = A.length, pad = x => String(x).padStart(2, '0');
-  const show = p => { const i = Math.min(n - 1, Math.round(p * (n - 1))); c.textContent = pad(i + 1) + ' / ' + pad(n); bar.style.transform = 'scaleX(' + p + ')'; };
-  if (RMQ) v.addEventListener('scroll', () => show(v.scrollLeft / Math.max(1, v.scrollWidth - v.clientWidth)), { passive: true });
-  else {
-    jr.classList.add('is-pin');
-    const dist = () => Math.max(0, k.scrollWidth - v.clientWidth);
-    const tw = gsap.to(k, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: jr, start: 'top top', end: () => '+=' + dist() * 1.1,
-      pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => show(s.progress) } });
-    A.forEach(a => gsap.fromTo(a.querySelector('img'), { xPercent: -14 }, { xPercent: 0, ease: 'none',
-      scrollTrigger: { trigger: a, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
-  }
+  const IM = A.map(a => a.querySelector('img'));
+  let raf = 0;
+  const show = () => { raf = 0; const max = Math.max(1, v.scrollWidth - v.clientWidth), p = Math.min(1, v.scrollLeft / max);
+    const vr = v.getBoundingClientRect(); let best = 0, bd = 1e9;
+    A.forEach((a, i) => { const r = a.getBoundingClientRect(), d = Math.abs(r.left - vr.left - 20); if (d < bd) { bd = d; best = i; }
+      if (!RMQ && IM[i]) { const rel = Math.max(-1, Math.min(1, (r.left + r.width / 2 - (vr.left + vr.width / 2)) / vr.width)); IM[i].style.transform = 'translate3d(' + (-7.5 - rel * 7) + '%,0,0)'; } });
+    if (p > .985) best = n - 1;
+    c.textContent = pad(best + 1) + ' / ' + pad(n); bar.style.transform = 'scaleX(' + Math.max(1 / n, p) + ')'; };
+  v.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(show); }, { passive: true });
+  addEventListener('resize', show); show();
 }
 
 /* the numbers: a dot-matrix field; the lit dots fly from one figure into the next while the page holds */

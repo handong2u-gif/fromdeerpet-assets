@@ -60,7 +60,8 @@
       import('https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.mjs').then(m => {
         const sw = new m.default(deck, { effect: RM ? 'slide' : 'cards', grabCursor: true, speed: RM ? 0 : 420,
           cardsEffect: { perSlideOffset: 9, perSlideRotate: 2.5, rotate: true, slideShadows: false },
-          on: { slideChange: s => { if (count) count.textContent = s.activeIndex + 1; } } });
+          on: { slideChange: s => { if (count) count.textContent = s.activeIndex + 1; deck.__hsb && deck.__hsb(); } } });
+        window.__fdpArrows && window.__fdpArrows(deck, { prev: () => sw.slidePrev(), next: () => sw.slideNext(), can: () => [!sw.isBeginning, !sw.isEnd], lp: '이전 구매평', ln: '다음 구매평' });
         /* one hint that the stack moves: the top card steps aside once, the first time the deck is in view */
         if (!RM && 'IntersectionObserver' in window) {
           const hint = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; hint.disconnect();
@@ -123,6 +124,11 @@
         const step = dx / st.clientWidth * n * .8; df += step; vel = Math.max(-2.5, Math.min(2.5, step / Math.max(1, now - down.t) * 16)); down = { x: e.clientX, t: now }; draw(); });
       const up = () => { if (!down) return; down = null; if (!RM && Math.abs(vel) > .05) raf = requestAnimationFrame(glide); };
       st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up); st.addEventListener('pointerleave', up);
+      // round arrows: one press turns the chew an eighth of a turn
+      const turn = d => { const t0 = df, s0 = performance.now(); cancelAnimationFrame(raf); vel = 0;
+        const f = now => { const k = Math.min(1, (now - s0) / (RM ? 1 : 480)), e = 1 - Math.pow(1 - k, 3); df = t0 + d * e; draw(); if (k < 1) raf = requestAnimationFrame(f); else raf = 0; };
+        raf = requestAnimationFrame(f); };
+      window.__fdpArrows && window.__fdpArrows(st, { prev: () => turn(-n / 8), next: () => turn(n / 8), lp: '왼쪽으로 돌리기', ln: '오른쪽으로 돌리기' });
     });
 
     if (!window.gsap || !window.ScrollTrigger || location.hash === '#static') return;
