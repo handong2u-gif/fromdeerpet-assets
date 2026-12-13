@@ -2,7 +2,7 @@
    Imweb keeps login, cart, checkout, orders and product options; this file only swaps the look.
    ?fdp=off turns it off for this browser (?fdp=on turns it back on). */
 (function () {
-  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@308f9d03373118bfe4ea35b6e2a43905a98d21a9/';
+  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@697c8e6a06f7e32ceabbe77a262854517e8aadf1/';
   var H = document.documentElement;
   var q = new URLSearchParams(location.search);
   try {
@@ -13,7 +13,7 @@
   if (/^\/admin/.test(location.pathname)) return bail();
 
   var path = location.pathname.replace(/\/+$/, '') || '/';
-  var PAGES = { home: 1, brand: 1, story: 1, dog: 1, cat: 1, stick: 1 };
+  var PAGES = { home: 1, brand: 1, story: 1, dog: 1, cat: 1, stick: 1, mag: 1 };
   var page = null;
   if (path === '/') page = PAGES[q.get('p')] ? q.get('p') : (q.toString() && !q.get('p') && !q.get('fdp') ? null : 'home');
   else if (path === '/dog') page = 'dog';
@@ -74,7 +74,7 @@
         var main = el(r[1], 'fdp-main', { 'data-page': page });
         foot.parentNode.insertBefore(main, foot);
         var m = r[2][page] || {}; scripts.pre = m.pre || []; scripts.post = m.post || [];
-        if (page !== 'home') document.title = ({ brand: '바이오닷 이야기', story: '프롬디어펫 이야기', dog: '강아지', cat: '고양이', stick: '녹각스틱' })[page] + ' : 프롬디어펫';
+        if (page !== 'home') document.title = ({ brand: '바이오닷 이야기', story: '프롬디어펫 이야기', dog: '강아지', cat: '고양이', stick: '녹각스틱', mag: '매거진' })[page] + ' : 프롬디어펫';
       }
       if (prod) placeDetail(r[r.length - 1]);
       H.classList.add('fdp-ready'); window.__fdpReady = true;
