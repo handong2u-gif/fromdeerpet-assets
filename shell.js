@@ -2,7 +2,7 @@
    Imweb keeps login, cart, checkout, orders and product options; this file only swaps the look.
    ?fdp=off turns it off for this browser (?fdp=on turns it back on). */
 (function () {
-  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@1b736315a390b4c2d882abf8c1657da3a6af024c/';
+  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@4a0f660eff063cbb99f16f9844bee38c1bce869c/';
   var H = document.documentElement;
   var q = new URLSearchParams(location.search);
   try {
@@ -63,9 +63,10 @@
     if (page) { jobs.push(get('pages/' + page + '.html')); jobs.push(get('pages/scripts.json')); }
     if (prod) jobs.push(get('detail/' + prod + '.html'));
     Promise.all(jobs).then(function (r) { return css.then(function () { return r; }); }).then(function (r) {
-      var chrome = r[0], i = r[0].indexOf('<footer');
+      var chrome = r[0], i = r[0].indexOf('<section class="fbx"');
       var nav = el(chrome.slice(0, i), 'fdp-navroot'), foot = el(chrome.slice(i), 'fdp-footroot'), ov = el('', 'fdp-ovroot');
       document.body.insertBefore(nav, document.body.firstChild);
+      if (/^\/(shop_payment|shop_cart|login|join|order)/.test(path)) { var fb = foot.querySelector('.fbx'); if (fb) fb.remove(); }   /* nothing between the customer and paying */
       var imFoot = document.getElementById('doz_footer_wrap');
       if (imFoot) imFoot.parentNode.insertBefore(foot, imFoot); else document.body.appendChild(foot);
       document.body.appendChild(ov);
