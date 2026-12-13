@@ -100,6 +100,14 @@
       const near1 = f => { for (let k = 0; k < n; k++) { if (fr[(f + k) % n]) return (f + k) % n; if (fr[(f - k + n) % n]) return (f - k + n) % n; } return -1; };
       const draw = () => { if (!cv.width || cv.width === 300) return; const f = near1(((Math.round(sf + df) % n) + n) % n); if (f < 0 || f === cur) return; cur = f; st.dataset.f = f; ctx.drawImage(fr[f], 0, 0, cv.width, cv.height); };
       sec.__spin = p => { sf = p * n; draw(); };
+      // fit the stage and its hint between the heading and the fixed buy bar on the smallest viewport (iPhone Safari with bars)
+      const fit = () => { const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+        document.body.appendChild(pr); const vh = pr.offsetHeight || innerHeight; pr.remove();
+        const bar = document.querySelector('.cart_btn'), bh = bar ? (bar.offsetHeight || 72) : 0;
+        const top = st.getBoundingClientRect().top - sec.getBoundingClientRect().top, hint = 34;
+        st.style.width = Math.round(Math.max(200, Math.min(sec.clientWidth * .88, 420, (vh - bh - top - hint - 8) * .8))) + 'px'; };
+      fit(); addEventListener('orientationchange', () => setTimeout(fit, 300));
+      document.fonts && document.fonts.ready.then(() => { fit(); window.ScrollTrigger && ScrollTrigger.refresh(); });
       // a cold CDN path can refuse a frame for a minute (jsDelivr 403): retry each frame once, then go ready with what arrived
       let done = 0;
       const settle = im => { if (++done === n && got >= n / 2) { cv.width = im.naturalWidth || 640; cv.height = im.naturalHeight || 800; sec.classList.add('is-ready'); cur = -1; draw(); } };
