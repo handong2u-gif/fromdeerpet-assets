@@ -2,7 +2,7 @@
    Imweb keeps login, cart, checkout, orders and product options; this file only swaps the look.
    ?fdp=off turns it off for this browser (?fdp=on turns it back on). */
 (function () {
-  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@9e1b20561bcc796bbea1613887d2f11d37a1b540/';
+  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@f1cb54fe9a54f17c2167ff7d2c2ab22b9a839dc8/';
   var H = document.documentElement;
   var q = new URLSearchParams(location.search);
   try {
@@ -21,7 +21,8 @@
   else if (path === '/brand') page = 'brand';
   else if (path === '/story') page = 'story';
   var PROD = { '5': 'dv', '6': 'da', '7': 'dacat', '8': 'dvcat' };
-  var prod = path === '/shop_view' ? PROD[q.get('idx')] : null;
+  var pid = path.match(/^\/shop_view\/(\d+)$/);   /* the sitemap links /shop_view/6, menus link ?idx=6 */
+  var prod = path === '/shop_view' ? PROD[q.get('idx')] : pid ? PROD[pid[1]] : null;
 
   function bail() { H.classList.remove('fdp-chrome', 'fdp-page'); window.__fdpReady = true; }
   function get(u) { return fetch(B + u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return u.slice(-5) === '.json' ? r.json() : r.text(); }); }
