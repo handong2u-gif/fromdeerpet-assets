@@ -692,29 +692,11 @@ html.js .fdp-root .mqt{padding-left:0}
 @keyframes fbxCard{from{opacity:0;transform:translateY(24px) scale(.98)}}
 @keyframes fbxFade{from{opacity:0}}
 @keyframes fbxPop{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 46px)) scale(1)}}
-.fdp-root .ibx{padding:96px 20px 80px;min-height:80vh;font-family:var(--sans);color:var(--ink)}
-.fdp-root .ibx h1{margin:0 0 22px;font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.05em}
-.fdp-root .ibx h1 small{font-size:20px;font-weight:600;color:var(--mute);margin-left:4px}
-.fdp-root .ibx .ibx-p{margin:14px 0;font-size:15px;line-height:1.6;color:var(--mute)}
-.fdp-root .ibx .ibx-p:empty{margin:0}
-.fdp-root .ibx .ibx-btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none}
-.fdp-root .ibx .ibx-bar{display:flex;gap:8px}
-.fdp-root .ibx .ibx-bar input,.fdp-root .ibx .ibx-bar select{height:48px;margin:0;border:1px solid var(--line);border-radius:14px;background-color:#fff;font:500 16px/1.2 var(--sans);letter-spacing:-.03em;color:var(--ink);box-shadow:none}
-.fdp-root .ibx .ibx-bar input{flex:1;min-width:0;padding:0 14px;-webkit-appearance:none;appearance:none}
-.fdp-root .ibx .ibx-bar select{flex:none;width:auto;max-width:46%;padding:0 10px}
-.fdp-root .ibx .ibx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
-.fdp-root .ibx .ibx-chips button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 14px/1 var(--sans);letter-spacing:-.03em;color:var(--ink);cursor:pointer}
-.fdp-root .ibx .ibx-chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.fdp-root .ibx .ibx-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px;align-items:start}
-.fdp-root .ibx .ibx-list li{margin:0;padding:18px;border-radius:18px;background:#fff;list-style:none}
-.fdp-root .ibx .ibx-top,.fdp-root .ibx .ibx-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
-.fdp-root .ibx .ibx-top b{color:var(--ink);font-weight:700}
-.fdp-root .ibx .ibx-text{margin:12px 0 14px;font-size:16px;line-height:1.65;letter-spacing:-.02em;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
-.fdp-root .ibx .ibx-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-bottom:14px}
-.fdp-root .ibx .ibx-media a{display:block}
-.fdp-root .ibx .ibx-media img,.fdp-root .ibx .ibx-media video{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--paper2)}
-.fdp-root .ibx .ibx-foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.fdp-root .ibx :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fdp-root .ibxd{padding:104px 20px 80px;min-height:78vh;font-family:var(--sans);color:var(--ink)}
+.fdp-root .ibxd h1{margin:0;font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.05em}
+.fdp-root .ibxd p{margin:14px 0 0;font-size:16px;line-height:1.7;color:var(--mute);letter-spacing:-.02em;word-break:keep-all}
+.fdp-root .ibxd .ibxd-b{display:inline-flex;align-items:center;height:56px;margin:26px 8px 0 0;padding:0 24px;border-radius:16px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;letter-spacing:-.03em;text-decoration:none;cursor:grab}
+.fdp-root .ibxd .ibxd-a{display:inline-flex;align-items:center;height:56px;margin-top:26px;color:var(--ink);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .fdp-root[data-page=brand]{background:#0B0C0D;color:#EEF0F2}
 .fdp-root[data-page=brand] .k{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#7A8088;margin-bottom:14px}
 .fdp-root[data-page=brand] .ph{position:relative;overflow:hidden;aspect-ratio:9/16;background:#151618}
@@ -1370,7 +1352,6 @@ video::-webkit-media-controls{display:none!important}
 .fdp .pv-sf__q{font-family:var(--sans);font-size:14px;letter-spacing:-.02em}
 
 
-.fdp-root.fdp-main[data-page=inbox]{max-width:1120px}
 /* ---- production overrides: the prototype's phone body becomes a centered column ---- */
 .fdp-root{width:100%!important;max-width:480px;margin:0 auto!important;box-shadow:none!important;position:relative;font-family:var(--sans);color:var(--ink)}
 
