@@ -501,6 +501,7 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root .hx-og__t h2{font-size:clamp(30px,8.6vw,40px)}
 .fdp-root .hx-og__t p{margin-top:16px;word-break:keep-all;font-size:16px;line-height:1.75;color:var(--mute)}
 .fdp-root .hx-og__t .pill{margin-top:26px}
+.fdp-root .nw{white-space:nowrap}
 .fdp-root[data-page=brand]{background:#0B0C0D;color:#EEF0F2}
 .fdp-root[data-page=brand] .k{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#7A8088;margin-bottom:14px}
 .fdp-root[data-page=brand] .ph{position:relative;overflow:hidden;aspect-ratio:9/16;background:#151618}
