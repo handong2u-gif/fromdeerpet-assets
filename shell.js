@@ -2,7 +2,7 @@
    Imweb keeps login, cart, checkout, orders and product options; this file only swaps the look.
    ?fdp=off turns it off for this browser (?fdp=on turns it back on). */
 (function () {
-  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@5b71b7fea644a6262fea623bc31392b9b5c9c390/';
+  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@cf375915983f0c843d3457030a9bec7485dd5d86/';
   var H = document.documentElement;
   var q = new URLSearchParams(location.search);
   try {
@@ -52,7 +52,7 @@
       return true;
     };
     put();
-    var mo = new MutationObserver(function () { if (!document.querySelector('.shop_view_body .fdp-detail')) { put(); refresh(); } });
+    var mo = new MutationObserver(function () { if (!document.querySelector('.shop_view_body .fdp-detail')) { put(); refresh(); if (window.__fdpIslands) window.__fdpIslands.mount(); } });
     mo.observe(document.body, { childList: true, subtree: true });
     setTimeout(function () { mo.disconnect(); }, 15000);
   }
@@ -79,7 +79,7 @@
       if (prod) placeDetail(r[r.length - 1]);
       H.classList.add('fdp-ready'); window.__fdpReady = true;
       scripts.pre.forEach(run);
-      return load(B + 'app.js').then(function () { return load(B + 'fx.js'); }).then(function () {
+      return load(B + 'app.js').then(function () { return load(B + 'fx.js'); }).then(function () { return document.querySelector('[data-island]') ? load(B + 'islands.js') : 0; }).then(function () {
         scripts.post.forEach(run);
         [300, 1200, 3000].forEach(function (t) { setTimeout(refresh, t); });
         [].forEach.call(document.querySelectorAll('.fdp-root img'), function (im) { if (!im.complete) im.addEventListener('load', refresh, { once: true }); });
