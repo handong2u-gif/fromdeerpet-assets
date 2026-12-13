@@ -9,7 +9,7 @@ const P = {
   'cat-dv': ['/shop_view/?idx=8', 'p_dvcat.jpg', '고양이용', 'DV2.2 for cats', '면역 · 파우더 80g', '69,000원', '', 4] };
 const st = { who: 'dog', what: 'da' }, res = pick.querySelector('.res'), rq = pick.querySelector('.rq');
 const fill = () => { const d = P[st.who + '-' + st.what]; res.href = d[0];
-  res.querySelector('img').src = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@dc55b615bfdb9fd89fe3881905c788844f29e4db/img/' + d[1]; res.querySelector('.t').textContent = d[2];
+  res.querySelector('img').src = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@PENDING/img/' + d[1]; res.querySelector('.t').textContent = d[2];
   res.querySelector('.nm').textContent = d[3]; res.querySelector('.sub').textContent = d[4];
   res.querySelector('.pr').innerHTML = '<span class="off">25%</span>' + d[5]; rq.innerHTML = d[6] || ''; const rt = res.querySelector('.rate'); if (rt) rt.textContent = '★ 5.0 (' + d[7] + ')'; };
 pick.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
@@ -19,6 +19,71 @@ pick.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => 
   gsap.timeline().to([res, rq], { opacity: 0, y: 8, duration: 0.16, ease: 'power2.in', onComplete: fill })
     .to([res, rq], { opacity: 1, y: 0, duration: 0.42, ease: 'power3.out' });
 }));
+})();
+
+/* eating stories (home + product pages, no gsap needed): right side = next, left = back, hold = pause.
+   Plays only while on screen. Sound stays off until the button; then it stays on for every clip. Reduced motion: nothing plays until tapped. */
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-eat]').forEach(sec => {
+    const tabs = [...sec.querySelectorAll('.eat__rail button')], st = sec.querySelector('.eat__st'), v = st.querySelector('video');
+    const bars = [...st.querySelectorAll('.eat__bars b')], tag = st.querySelector('.eat__tag'), cap = st.querySelector('.eat__cap');
+    const snd = st.querySelector('.eat__snd'), rail = sec.querySelector('.eat__rail');
+    if (!tabs.length || !v) return;
+    let i = 0, vis = false, go = !RM, held = false, timer = 0;
+    const pre = document.createElement('video'); pre.muted = true; pre.preload = 'auto';
+    v.muted = true; v.playsInline = true; v.removeAttribute('autoplay');
+    const play = () => { if (vis && go && !held) { const p = v.play(); p && p.catch(() => {}); } };
+    const show = (n, auto) => {
+      i = (n + tabs.length) % tabs.length; const d = tabs[i].dataset;
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.classList.toggle('seen', k < i); });
+      bars.forEach((b, k) => { b.style.transform = 'scaleX(' + (k < i ? 1 : 0) + ')'; });
+      if (v.getAttribute('src') !== d.src) { v.poster = d.poster; v.src = d.src; }
+      else v.currentTime = 0;
+      tag.textContent = d.tag;
+      cap.querySelector('b').textContent = d.p; cap.querySelector('span').textContent = d.l;
+      if (cap.tagName === 'A') cap.href = d.href;
+      cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
+      const t = tabs[i], left = t.offsetLeft - 20;
+      if (vis) rail.scrollTo({ left, behavior: RM ? 'auto' : 'smooth' }); else rail.scrollLeft = left;
+      const nx = tabs[(i + 1) % tabs.length].dataset.src; if (pre.getAttribute('src') !== nx) pre.src = nx;
+      if (auto !== false) play();
+    };
+    const tick = () => { if (vis && v.duration) bars[i].style.transform = 'scaleX(' + Math.min(1, v.currentTime / v.duration) + ')'; requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    v.addEventListener('ended', () => show(i + 1));
+    v.addEventListener('error', () => { if (vis) setTimeout(() => show(i + 1), 600); });
+    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis) play(); else v.pause(); }), { threshold: 0.5 }).observe(st);
+    const start = () => { if (!go) { go = true; sec.classList.remove('is-idle'); } };
+    tabs.forEach((t, k) => t.addEventListener('click', () => { start(); show(k); }));
+    st.querySelectorAll('.eat__nav').forEach(b => {
+      b.addEventListener('pointerdown', () => { clearTimeout(timer); timer = setTimeout(() => { held = true; v.pause(); }, 260); });
+      const up = () => { clearTimeout(timer); };
+      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', () => { up(); if (held) { held = false; play(); } });
+      b.addEventListener('click', e => { if (held) { held = false; play(); return; } start(); show(i + (b.classList.contains('n') ? 1 : -1)); });
+    });
+    st.querySelector('.eat__play').addEventListener('click', () => { start(); play(); });
+    snd.addEventListener('click', () => {
+      const on = v.muted; v.muted = !on; snd.setAttribute('aria-pressed', on ? 'true' : 'false');
+      snd.querySelector('span').textContent = on ? '소리 끄기' : '소리 켜기'; start(); play();
+    });
+    sec.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { start(); show(i + 1); } else if (e.key === 'ArrowLeft') { start(); show(i - 1); } });
+    if (RM) sec.classList.add('is-idle');
+    show(0, false);
+  });
+})();
+
+/* 입 짧은 아이: dots fill in date order when they come on screen; the chips filter the quote cards */
+(() => {
+  const pk = document.querySelector('.hx-pk'); if (!pk) return;
+  const d = pk.querySelector('.hx-pk__d');
+  if (d) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { d.classList.add('on'); o.disconnect(); } }), { threshold: 0.4 }).observe(d);
+  const chips = [...pk.querySelectorAll('.hx-pk__c button')], cards = [...pk.querySelectorAll('.hx-pk__r figure')], row = pk.querySelector('.hx-pk__r');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
+    const f = c.dataset.f; cards.forEach(card => { card.hidden = f !== 'all' && !(card.dataset.f || '').split(' ').includes(f); });
+    row.scrollLeft = 0;
+  }));
 })();
 
 /* prototype motion: Lenis smooth scroll + GSAP ScrollTrigger. ?static skips everything (for screenshots) */
@@ -393,6 +458,22 @@ if (num && !RMQ) {
       onRefresh: () => { layout(); draw(st.u); } } });
 }
 
+/* 솔솔: the page holds; scrolling pours the spoon (all-intra clip so every frame seeks cleanly). Reduced motion: still frame, all three lines */
+const sp = document.querySelector('.hx-sp');
+if (sp && !RMQ) {
+  const v = sp.querySelector('video'), li = [...sp.querySelectorAll('.hx-sp__l li')];
+  sp.classList.add('is-pin'); li[0].classList.add('on');
+  let ok = false, want = 0, cur = 0, primed = false;
+  const load = () => { if (v.getAttribute('src')) return; v.preload = 'auto'; v.src = v.dataset.src; v.load(); };
+  v.addEventListener('loadeddata', () => { ok = true; });
+  const prime = () => { load(); if (primed) return; primed = true; const p = v.play(); p && p.then(() => v.pause()).catch(() => {}); };
+  ScrollTrigger.create({ trigger: sp, start: 'top 160%', onEnter: load });
+  ScrollTrigger.create({ trigger: sp, start: 'top top', end: '+=220%', pin: true, anticipatePin: 1, onEnter: prime, onEnterBack: prime,
+    onUpdate: s => { want = s.progress; const k = s.progress < .34 ? 0 : s.progress < .64 ? 1 : 2; li.forEach((x, j) => x.classList.toggle('on', j === k)); } });
+  gsap.ticker.add(() => { if (!ok || !v.duration) return; cur += (want - cur) * .25; if (Math.abs(want - cur) < .001) cur = want;
+    const t = Math.min(v.duration - .05, cur * v.duration); if (Math.abs(v.currentTime - t) > .02) v.currentTime = t; });
+}
+
 /* the yard: the picture opens like an aperture as it rises */
 const og = document.querySelector('.hx-og__m');
 if (og && !RMQ) gsap.fromTo(og, { clipPath: 'circle(16% at 50% 55%)' }, { clipPath: 'circle(75% at 50% 50%)', ease: 'none',
@@ -403,7 +484,7 @@ const m = document.querySelector('.nav .ic .m');
 if (m) {
   const ov = document.createElement('div');
   ov.className = 'ov';
-  ov.innerHTML = '<div class="menu"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@dc55b615bfdb9fd89fe3881905c788844f29e4db/img/logo_k.png" alt="" class="ml"><span class="x">✕</span><div class="big"><a href="/dog">강아지<span>03</span></a><a href="/?p=cat">고양이<span>02</span></a><a href="/?p=story">프롬디어펫 이야기<span>브랜드</span></a></div><div class="org"><div class="k">만든 곳</div><a href="/?p=brand">바이오닷<span>녹용·녹각 40년</span></a></div><div class="small"><a href="/shop_cart">장바구니</a><a href="/shop_mypage">로그인</a><a href="/shop_mypage">주문 배송 조회</a></div><div class="cs"><b>5만 원 이상 사면 배송비가 무료예요</b><br>고객센터 1899-4862<br>평일 09:00–18:00 · 주말과 공휴일은 쉬어요</div></div>';
+  ov.innerHTML = '<div class="menu"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@PENDING/img/logo_k.png" alt="" class="ml"><span class="x">✕</span><div class="big"><a href="/dog">강아지<span>03</span></a><a href="/?p=cat">고양이<span>02</span></a><a href="/?p=story">프롬디어펫 이야기<span>브랜드</span></a><a href="/?p=mag">매거진<span>08</span></a></div><div class="org"><div class="k">만든 곳</div><a href="/?p=brand">바이오닷<span>녹용·녹각 40년</span></a></div><div class="small"><a href="/shop_cart">장바구니</a><a href="/shop_mypage">로그인</a><a href="/shop_mypage">주문 배송 조회</a></div><div class="cs"><b>5만 원 이상 사면 배송비가 무료예요</b><br>고객센터 1899-4862<br>평일 09:00–18:00 · 주말과 공휴일은 쉬어요</div></div>';
   (document.querySelector('.fdp-root.fdp-ovroot') || document.body).appendChild(ov);
   const tl = gsap.timeline({ paused: true })
     .fromTo(ov, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.55, ease: 'expo.inOut' })
