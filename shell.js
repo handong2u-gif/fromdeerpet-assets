@@ -2,7 +2,7 @@
    Imweb keeps login, cart, checkout, orders and product options; this file only swaps the look.
    ?fdp=off turns it off for this browser (?fdp=on turns it back on). */
 (function () {
-  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@7e541aadde5be3a744bd011dd64c99760d98761d/';
+  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@476a809c0dc075ae3cfee1d964607b783f556ae0/';
   var H = document.documentElement;
   var q = new URLSearchParams(location.search);
   try {
@@ -74,7 +74,7 @@
         var main = el(r[1], 'fdp-main', { 'data-page': page });
         foot.parentNode.insertBefore(main, foot);
         var m = r[2][page] || {}; scripts.pre = m.pre || []; scripts.post = m.post || [];
-        if (page !== 'home') document.title = ({ brand: '바이오닷 이야기', story: '프롬디어펫 이야기', dog: '강아지', cat: '고양이', stick: '녹각스틱', mag: '매거진' })[page] + ' : 프롬디어펫';
+        if (page !== 'home') document.title = ({ brand: '바이오닷 이야기', story: '프롬디어펫 이야기', dog: '강아지', cat: '고양이', stick: '녹각스틱', mag: '디어 노트' })[page] + ' : 프롬디어펫';
       }
       if (prod) placeDetail(r[r.length - 1]);
       H.classList.add('fdp-ready'); window.__fdpReady = true;
