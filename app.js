@@ -9,7 +9,7 @@ const P = {
   'cat-dv': ['/shop_view/?idx=8', 'p_dvcat.jpg', '고양이용', 'DV2.2 for cats', '면역 · 파우더 80g', '69,000원', '', 4] };
 const st = { who: 'dog', what: 'da' }, res = pick.querySelector('.res'), rq = pick.querySelector('.rq');
 const fill = () => { const d = P[st.who + '-' + st.what]; res.href = d[0];
-  res.querySelector('img').src = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@df182e1022e56cdfb38c5710c870f32c1f70c0ea/img/' + d[1]; res.querySelector('.t').textContent = d[2];
+  res.querySelector('img').src = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@PENDING/img/' + d[1]; res.querySelector('.t').textContent = d[2];
   res.querySelector('.nm').textContent = d[3]; res.querySelector('.sub').textContent = d[4];
   res.querySelector('.pr').innerHTML = '<span class="off">25%</span>' + d[5]; rq.innerHTML = d[6] || ''; const rt = res.querySelector('.rate'); if (rt) rt.textContent = '★ 5.0 (' + d[7] + ')'; };
 pick.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
@@ -197,7 +197,7 @@ const choreo = () => {
     v.addEventListener('timeupdate', () => { if (armed && v.currentTime >= 3.6) { armed = false; tl.play(); } });
   }
   /* other generic text blocks on inner pages keep one staged grammar */
-  gsap.utils.toArray('.full:not(.fr):not(.deer):not(.poster) .txt, .rev, .ptitle, .pinfo').forEach(el => words(el, 0, el));
+  gsap.utils.toArray('.full:not(.fr):not(.deer):not(.poster) .txt, .rev, .ptitle, .pinfo, .hx-wipe__t, .hx-jr__t, .hx-og__t').forEach(el => words(el, 0, el));
 };
 document.fonts ? document.fonts.ready.then(choreo) : choreo();
 
@@ -299,12 +299,111 @@ if (seq) {
   });
 }
 
+/* ===== home v3 (12/13): 104 wall, two seasons, the road, the numbers, the yard ===== */
+/* 104 wall: one review photo fills the screen, the page holds while it pulls back into all fifteen, then the words arrive */
+const mos = document.querySelector('.hx-mos');
+if (mos && !RMQ) {
+  const g = mos.querySelector('.hx-mos__g'), t = mos.querySelector('.hx-mos__t'), f = g.querySelectorAll('figure');
+  const s0 = () => { const c = f[7] || f[0]; return Math.max(1, mos.clientWidth / (c.offsetWidth || 1)); };
+  gsap.set(t, { autoAlpha: 0, y: 24 });
+  gsap.timeline({ scrollTrigger: { trigger: mos, start: 'top top', end: '+=170%', pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true } })
+    .fromTo(g, { scale: s0 }, { scale: 1, duration: 1, ease: 'power2.inOut' })
+    .fromTo(f, { opacity: .55 }, { opacity: 1, duration: .5, ease: 'none', stagger: { each: .02, from: 'center' } }, 0)
+    .to(t, { autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out' }, .85)
+    .to({}, { duration: .35 });
+}
+
+/* two seasons: the page draws velvet into antler as it passes; a finger or the arrow keys take over */
+const wp = document.querySelector('.hx-wipe__s');
+if (wp) {
+  const la = wp.querySelector('.hx-wipe__l.a'), lb = wp.querySelector('.hx-wipe__l.b');
+  let user = false;
+  const set = v => { v = Math.max(0, Math.min(100, v)); wp.style.setProperty('--x', v + '%');
+    wp.setAttribute('aria-valuenow', Math.round(100 - v)); wp.setAttribute('aria-valuetext', '녹각 ' + Math.round(100 - v) + '%');
+    la.style.opacity = v < 22 ? 0 : 1; lb.style.opacity = v > 78 ? 0 : 1; };
+  set(RMQ ? 50 : 100);
+  if (!RMQ) ScrollTrigger.create({ trigger: wp, start: 'top 70%', end: 'bottom 35%', scrub: .5,
+    onUpdate: s => { if (!user) set(100 - s.progress * 100); } });
+  const at = e => { const r = wp.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  wp.addEventListener('pointerdown', e => { user = true; wp.setPointerCapture(e.pointerId); at(e);
+    const mv = ev => at(ev), up = () => { wp.removeEventListener('pointermove', mv); wp.removeEventListener('pointerup', up); wp.removeEventListener('pointercancel', up); };
+    wp.addEventListener('pointermove', mv); wp.addEventListener('pointerup', up); wp.addEventListener('pointercancel', up); });
+  wp.addEventListener('keydown', e => { const v = parseFloat(wp.style.getPropertyValue('--x')) || 0;
+    const k = { ArrowLeft: v - 5, ArrowRight: v + 5, Home: 0, End: 100 }[e.key];
+    if (k !== undefined) { e.preventDefault(); user = true; set(k); } });
+}
+
+/* the road: seven stops travel sideways while the page holds; each picture drifts slower than its frame */
+const jr = document.querySelector('.hx-jr');
+if (jr) {
+  const v = jr.querySelector('.hx-jr__v'), k = jr.querySelector('.hx-jr__k'), A = [...k.children],
+    c = jr.querySelector('.hx-jr__b .c'), bar = jr.querySelector('.hx-jr__b b'), n = A.length, pad = x => String(x).padStart(2, '0');
+  const show = p => { const i = Math.min(n - 1, Math.round(p * (n - 1))); c.textContent = pad(i + 1) + ' / ' + pad(n); bar.style.transform = 'scaleX(' + p + ')'; };
+  if (RMQ) v.addEventListener('scroll', () => show(v.scrollLeft / Math.max(1, v.scrollWidth - v.clientWidth)), { passive: true });
+  else {
+    jr.classList.add('is-pin');
+    const dist = () => Math.max(0, k.scrollWidth - v.clientWidth);
+    const tw = gsap.to(k, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: jr, start: 'top top', end: () => '+=' + dist() * 1.1,
+      pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: s => show(s.progress) } });
+    A.forEach(a => gsap.fromTo(a.querySelector('img'), { xPercent: -14 }, { xPercent: 0, ease: 'none',
+      scrollTrigger: { trigger: a, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
+  }
+}
+
+/* the numbers: a dot-matrix field; the lit dots fly from one figure into the next while the page holds */
+const num = document.querySelector('.hx-num');
+if (num && !RMQ) {
+  const cv = num.querySelector('.hx-num__cv'), L = [...num.querySelectorAll('.hx-num__l li')], V = L.map(l => l.dataset.v);
+  const F = { 0: '01110100011001110101110011000101110', 1: '00100011000010000100001000010001110', 2: '01110100010000100010001000100011111',
+    3: '11110000010000101110000010000111110', 4: '00010001100101010010111110001000010', 5: '11111100001111000001000011000101110',
+    6: '00110010001000011110100011000101110', 7: '11111000010001000100010000100001000', 8: '01110100011000101110100011000101110',
+    9: '01110100011000101111000010001001100', '.': '0000001' };
+  num.classList.add('is-on');
+  const ctx = cv.getContext('2d'); let W = 0, H = 0, cell = 0, cols = 19, rows = 0, D = 1, T = [], P = [], N = 0, cur = -1;
+  const glyphs = s => { const pts = []; let x = 0; [...s].forEach((ch, gi) => { const b = F[ch], w = ch === '.' ? 1 : 5;
+      for (let r = 0; r < 7; r++) for (let q = 0; q < w; q++) if (b[r * w + q] === '1') pts.push([x + q, r]); x += w + 1; }); return { pts, w: x - 1 }; };
+  const layout = () => {
+    D = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D;
+    cell = Math.min(W / cols, H / 9); rows = Math.floor(H / cell); const ox = (W - cols * cell) / 2, oy = (H - rows * cell) / 2;
+    const G = V.map(glyphs); N = Math.max(...G.map(g => g.pts.length));
+    T = G.map(g => { const c0 = Math.floor((cols - g.w) / 2), r0 = Math.floor((rows - 7) / 2);
+      const pts = g.pts.map(([x, y]) => [ox + (c0 + x + .5) * cell, oy + (r0 + y + .5) * cell]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      return Array.from({ length: N }, (_, j) => pts[Math.floor(j * pts.length / N)]); });
+    if (!P.length) P = Array.from({ length: N }, (_, j) => [Math.sin(j * 12.9898) * 43758.5453 % 1, Math.sin(j * 78.233) * 12345.678 % 1]);
+    num.__g = { ox, oy };
+  };
+  const draw = u => {
+    const i = Math.min(V.length - 2, Math.floor(u)), f = u - i, e = f < .3 ? 0 : f > .7 ? 1 : (t => t * t * (3 - 2 * t))((f - .3) / .4);
+    ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
+    const { ox, oy } = num.__g, r0 = cell * .3, r1 = cell * .36;
+    ctx.fillStyle = '#1E2024'; ctx.beginPath();
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const px = ox + (x + .5) * cell, py = oy + (y + .5) * cell; ctx.moveTo(px + r0, py); ctx.arc(px, py, r0, 0, 6.2832); }
+    ctx.fill();
+    const A = T[i], B = T[i + 1], sw = Math.sin(e * Math.PI) * cell * 3;
+    ctx.fillStyle = '#F2F3F5'; ctx.beginPath();
+    for (let j = 0; j < N; j++) { const x = A[j][0] + (B[j][0] - A[j][0]) * e + P[j][0] * sw, y = A[j][1] + (B[j][1] - A[j][1]) * e + P[j][1] * sw;
+      ctx.moveTo(x + r1, y); ctx.arc(x, y, r1, 0, 6.2832); }
+    ctx.fill();
+    const k = Math.round(u); if (k !== cur) { cur = k; L.forEach((l, n) => l.classList.toggle('on', n === k)); }
+  };
+  const st = { u: 0 };
+  layout(); draw(0);
+  gsap.to(st, { u: V.length - 1, ease: 'none', onUpdate: () => draw(st.u),
+    scrollTrigger: { trigger: num, start: 'top top', end: '+=' + (V.length - 1) * 70 + '%', pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true,
+      onRefresh: () => { layout(); draw(st.u); } } });
+}
+
+/* the yard: the picture opens like an aperture as it rises */
+const og = document.querySelector('.hx-og__m');
+if (og && !RMQ) gsap.fromTo(og, { clipPath: 'circle(16% at 50% 55%)' }, { clipPath: 'circle(75% at 50% 50%)', ease: 'none',
+  scrollTrigger: { trigger: og, start: 'top 90%', end: 'center 45%', scrub: .6 } });
+
 /* menu: panel wipes down from the nav, links follow */
 const m = document.querySelector('.nav .ic .m');
 if (m) {
   const ov = document.createElement('div');
   ov.className = 'ov';
-  ov.innerHTML = '<div class="menu"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@df182e1022e56cdfb38c5710c870f32c1f70c0ea/img/logo_k.png" alt="" class="ml"><span class="x">✕</span><div class="big"><a href="/dog">강아지<span>03</span></a><a href="/?p=cat">고양이<span>02</span></a><a href="/?p=story">프롬디어펫 이야기<span>브랜드</span></a></div><div class="org"><div class="k">만든 곳</div><a href="/?p=brand">바이오닷<span>녹용·녹각 40년</span></a></div><div class="small"><a href="/shop_cart">장바구니</a><a href="/shop_mypage">로그인</a><a href="/shop_mypage">주문 배송 조회</a></div><div class="cs"><b>5만 원 이상 사면 배송비가 무료예요</b><br>고객센터 1899-4862<br>평일 09:00–18:00 · 주말과 공휴일은 쉬어요</div></div>';
+  ov.innerHTML = '<div class="menu"><img src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@PENDING/img/logo_k.png" alt="" class="ml"><span class="x">✕</span><div class="big"><a href="/dog">강아지<span>03</span></a><a href="/?p=cat">고양이<span>02</span></a><a href="/?p=story">프롬디어펫 이야기<span>브랜드</span></a></div><div class="org"><div class="k">만든 곳</div><a href="/?p=brand">바이오닷<span>녹용·녹각 40년</span></a></div><div class="small"><a href="/shop_cart">장바구니</a><a href="/shop_mypage">로그인</a><a href="/shop_mypage">주문 배송 조회</a></div><div class="cs"><b>5만 원 이상 사면 배송비가 무료예요</b><br>고객센터 1899-4862<br>평일 09:00–18:00 · 주말과 공휴일은 쉬어요</div></div>';
   (document.querySelector('.fdp-root.fdp-ovroot') || document.body).appendChild(ov);
   const tl = gsap.timeline({ paused: true })
     .fromTo(ov, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.55, ease: 'expo.inOut' })
