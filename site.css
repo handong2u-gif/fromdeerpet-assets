@@ -412,6 +412,9 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root .tiles + .ing{margin-top:22px}
 .fdp-root .tiles figure:first-child:nth-last-child(odd){grid-column:1/3}
 .fdp-root .tiles figure:first-child:nth-last-child(odd) img,.fdp-root .tiles figure:first-child:nth-last-child(odd) video{aspect-ratio:16/9}
+.fdp-root video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.fdp-root video::-webkit-media-controls-overlay-play-button{display:none!important}
+.fdp-root video::-webkit-media-controls{display:none!important}
 .fdp-root[data-page=brand]{background:#0B0C0D;color:#EEF0F2}
 .fdp-root[data-page=brand] .k{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#7A8088;margin-bottom:14px}
 .fdp-root[data-page=brand] .ph{position:relative;overflow:hidden;aspect-ratio:9/16;background:#151618}
@@ -931,6 +934,11 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp .pv-dosecat .pv-chews svg{width:20px;height:26px}
 .fdp .pv-dosecat__p{font-size:16px;line-height:1.7;color:var(--mute);margin-top:14px}
 .fdp .pv-dosecat__p:first-of-type{margin-top:26px;color:var(--ink)}
+
+/* iOS: never show the native start-playback button over an autoplay film; the poster stays as a still until a tap starts it */
+video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+video::-webkit-media-controls-overlay-play-button{display:none!important}
+video::-webkit-media-controls{display:none!important}
 
 
 /* ---- production overrides: the prototype's phone body becomes a centered column ---- */

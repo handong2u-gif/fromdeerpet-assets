@@ -6,9 +6,23 @@
   if (window.__fdpFx) return; window.__fdpFx = true;
   const boot = () => {
     const root = document.querySelector('.fdp'); if (!root) return;
-    /* videos: play only in view, always muted */
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '120px' });
-    root.querySelectorAll('video').forEach(v => { v.muted = true; v.playsInline = true; v.loop = true; v.setAttribute('playsinline', ''); io.observe(v); });
+/* video guard (iOS): keep muted+inline, retry a failed load once, and if autoplay is refused
+       (Low Power Mode, data saver) start every visible video on the next tap */
+    const VG = window.__fdpVG || (window.__fdpVG = (() => {
+      const blocked = new Set();
+      const kick = () => blocked.forEach(v => { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) v.play().then(() => blocked.delete(v)).catch(() => {}); });
+      ['touchend', 'click'].forEach(t => document.addEventListener(t, kick, { capture: true, passive: true }));
+      const play = v => { const p = v.play(); p && p.catch(() => blocked.add(v)); };
+      const fix = v => { if (v.dataset.vg) return; v.dataset.vg = 1;
+        v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.playsInline = true; v.setAttribute('playsinline', '');
+        v.addEventListener('error', () => { if (v.dataset.r) return; v.dataset.r = 1; const u = v.getAttribute('src'); if (!u) return;
+          setTimeout(() => { v.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; v.load(); play(v); }, 2500); });
+        v.addEventListener('playing', () => blocked.delete(v)); };
+      return { fix, play };
+    })());
+    /* videos: play only in view, always muted, always looping */
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? VG.play(e.target) : e.target.pause()), { rootMargin: '120px' });
+    root.querySelectorAll('video').forEach(v => { VG.fix(v); v.loop = true; v.setAttribute('loop', ''); io.observe(v); });
     /* pentagon film: Korean labels follow the film's own label window (1.3s-5.7s) */
     root.querySelectorAll('.pk').forEach(fig => { const v = fig.querySelector('video'); if (!v) return;
       const sync = () => fig.classList.toggle('on', v.currentTime > 0.65 && v.currentTime < 4.3);
