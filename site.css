@@ -703,10 +703,12 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root .mp .mp-name{display:inline;margin:0;font:inherit}
 .fdp-root .mp .mp-name__w{display:inline-grid;min-width:1.4em;border-bottom-style:dashed}
 .fdp-root .mp .mp-name__w>*{grid-area:1/1}
-.fdp-root .mp .mp-name__w>span{visibility:hidden;white-space:pre;padding-right:2px}
-.fdp-root .mp .mp-name__w input{width:100%;min-width:0;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font:inherit;line-height:inherit;letter-spacing:inherit;color:var(--ink);height:auto;-webkit-appearance:none;appearance:none;border-radius:0}
+.fdp-root .mp .mp-name__w>span{visibility:hidden;white-space:pre;padding-right:3px}
+.fdp-root .mp .mp-nb{white-space:nowrap}
+.fdp-root .mp label.mp-name,.fdp-root .mp label.mp-name span{font-size:inherit;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.fdp-root .mp .mp-name__w input[type=text]{position:absolute;inset:0;width:100%;min-width:0;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font:800 clamp(26px,7.4vw,34px)/1.3 var(--sans);letter-spacing:-.05em;color:var(--ink);height:100%;-webkit-appearance:none;appearance:none;border-radius:0}
 .fdp-root .mp .mp-name__w input::placeholder{color:#8A9099;opacity:1}
-.fdp-root .mp .mp-pick svg{width:13px;height:9px;margin-left:6px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fdp-root .mp .mp-pick svg{width:13px;height:9px;margin:0 3px 0 5px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .fdp-root .mp .mp-pick select{position:absolute;inset:-6px 0;width:100%;height:calc(100% + 12px);margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
 .fdp-root .mp .mp-pick:has(select:focus-visible),.fdp-root .mp .mp-name__w:focus-within{background:#fff;outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
 .fdp-root .mp .mp-card{margin-top:30px;background:#fff;border-radius:24px;overflow:hidden}
