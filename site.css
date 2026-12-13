@@ -613,7 +613,7 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root .hx-jr__k img{transform:translate3d(-7.5%,0,0);will-change:transform}
 @media (hover:hover){.fdp-root .hsb:not(:disabled):hover{background:#fff}}
 .fdp-root .hc .hs.bd{background:var(--bd)}
-.fdp-root .hc .hs.bd>img{bottom:auto;height:calc(100% - 214px);object-position:50% 40%}
+.fdp-root .hc .hs.bd>img,.fdp-root .hc .hs.bd>video{bottom:auto;height:calc(100% - 214px);object-position:50% 40%}
 .fdp-root .hc .hs.bd .txt{bottom:34px}
 .fdp-root .hc .hs.bd .tags.in{margin:0 0 6px}
 .fdp-root .hc .hs.bd .k{margin-bottom:6px}
