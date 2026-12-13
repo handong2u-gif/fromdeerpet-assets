@@ -175,7 +175,8 @@ if (hc) {
   const textIn = (s, at) => {
     const t = s.querySelector('.txt'), k = t.querySelectorAll('.hlogo, .tags, .k'), rest = [...t.querySelectorAll('p, .pill')], L = lines[S.indexOf(s)];
     const soft = { opacity: 0, y: 12, filter: 'blur(4px)' };
-    const tl = gsap.timeline({ delay: at });
+    const tl = gsap.timeline({ delay: at }), pd = s.querySelector('.hx-pd');
+    if (pd) tl.fromTo(pd, { opacity: 0, y: RM ? 0 : 12 }, { opacity: 1, y: 0, duration: .3, ease: 'power2.out' }, 0);
     tl.fromTo(k, soft, { opacity: 1, y: 0, filter: 'blur(0px)', duration: RM ? .2 : .3, ease: 'power2.out' }, 0)
       .fromTo(L, { yPercent: RM ? 0 : 105, opacity: RM ? 0 : 1 }, { yPercent: 0, opacity: 1, duration: .8, ease: 'expo.out', stagger: .08 }, .1)
       .fromTo(rest, soft, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .3, ease: 'power2.out', stagger: .1 }, .1 + L.length * .08 + .25);
@@ -191,7 +192,7 @@ if (hc) {
     n = (n + S.length) % S.length; if (n === cur || busy) return; busy = true;
     dir = dir || (n > cur ? 1 : -1);
     const a = S[cur], b = S[n], mb = media(b), ma = media(a);
-    gsap.set(b.querySelectorAll('.txt > *'), { opacity: 0 }); gsap.set(b.querySelectorAll('.txt > h1, .txt > h2'), { opacity: 1 });
+    gsap.set(b.querySelectorAll('.txt > *, .hx-pd'), { opacity: 0 }); gsap.set(b.querySelectorAll('.txt > h1, .txt > h2'), { opacity: 1 });
     gsap.set(lines[n], { yPercent: 105 });
     b.classList.add('on'); gsap.set(b, { zIndex: 2 }); gsap.set(a, { zIndex: 1 });
     if (mb.tagName === 'VIDEO') { mb.currentTime = 0; mb.play().catch(() => {}); }
@@ -498,25 +499,17 @@ if (num && !RMQ) {
       onRefresh: () => { layout(); draw(st.u); } } });
 }
 
-/* 솔솔: the page holds; scrolling pours the spoon (all-intra clip so every frame seeks cleanly). Reduced motion: still frame, all three lines */
+/* 솔솔: the clip plays on its own and loops (user 12/14: scrolling to pour was tiring); the three lines follow the clip's time.
+   Reduced motion: still frame, all three lines */
 const sp = document.querySelector('.hx-sp');
-if (sp && !RMQ) {
+if (sp) {
   const v = sp.querySelector('video'), li = [...sp.querySelectorAll('.hx-sp__l li')];
-  sp.classList.add('is-pin'); li[0].classList.add('on');
-  let ok = false, want = 0, cur = 0, primed = false;
-  /* fetched whole into a blob: always seekable (no Range support needed), and the seek never waits on the network */
-  let asked = false;
-  const load = () => { if (asked) return; asked = true; v.preload = 'auto';
-    fetch(v.dataset.src).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { v.src = URL.createObjectURL(b); v.load(); })
-      .catch(() => { v.src = v.dataset.src; v.load(); }); };
-  v.addEventListener('loadeddata', () => { ok = true; });
-  const prime = () => { load(); if (primed || !v.getAttribute('src')) return; primed = true; const p = v.play(); p && p.then(() => v.pause()).catch(() => {}); };
-  v.addEventListener('loadeddata', () => { if (!primed && ScrollTrigger.isInViewport(sp)) prime(); });
-  ScrollTrigger.create({ trigger: sp, start: 'top 160%', onEnter: load });
-  ScrollTrigger.create({ trigger: sp, start: 'top top', end: '+=220%', pin: true, anticipatePin: 1, onEnter: prime, onEnterBack: prime,
-    onUpdate: s => { want = s.progress; const k = s.progress < .34 ? 0 : s.progress < .64 ? 1 : 2; li.forEach((x, j) => x.classList.toggle('on', j === k)); } });
-  gsap.ticker.add(() => { if (!ok || !v.duration) return; cur += (want - cur) * .25; if (Math.abs(want - cur) < .001) cur = want;
-    const t = Math.min(v.duration - .05, cur * v.duration); if (Math.abs(v.currentTime - t) > .02) v.currentTime = t; });
+  if (RMQ) { v.removeAttribute('autoplay'); v.removeAttribute('loop'); }
+  else {
+    sp.classList.add('is-loop'); li[0].classList.add('on');
+    v.addEventListener('timeupdate', () => { if (!v.duration) return; const p = v.currentTime / v.duration, k = p < .34 ? 0 : p < .64 ? 1 : 2;
+      li.forEach((x, n) => x.classList.toggle('on', n === k)); });
+  }
 }
 
 /* the yard: the picture opens like an aperture as it rises */

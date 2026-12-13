@@ -625,6 +625,13 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root .hx-band .k{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:10px;color:#5C6067}
 .fdp-root .hx-band h2{font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.03em}
 .fdp-root .hx-band p{font-size:16px;line-height:1.55;color:#4a4d53;margin-top:10px}
+.fdp-root .hc .hx-pd{position:absolute;right:8px;top:calc(100% - 246px - 52px);width:150px;z-index:2;pointer-events:none}
+.fdp-root .hc .hx-pd img{display:block;width:100%;height:auto}
+.fdp-root .hc .hx-pd.hp_dacat,.fdp-root .hc .hx-pd.hp_dvcat{width:130px;right:0;top:calc(100% - 246px - 40px)}
+.fdp-root .hc .hx-pd.hp_k9{width:104px;right:14px}
+.fdp-root .hx-sp.is-loop .hx-sp__l{position:relative;height:74px;display:block}
+.fdp-root .hx-sp.is-loop .hx-sp__l li{position:absolute;left:20px;right:20px;top:18px;opacity:0;transform:translateY(8px);transition:opacity .3s ease-out,transform .3s ease-out}
+.fdp-root .hx-sp.is-loop .hx-sp__l li.on{opacity:1;transform:none}
 .fdp-root[data-page=brand]{background:#0B0C0D;color:#EEF0F2}
 .fdp-root[data-page=brand] .k{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#7A8088;margin-bottom:14px}
 .fdp-root[data-page=brand] .ph{position:relative;overflow:hidden;aspect-ratio:9/16;background:#151618}
