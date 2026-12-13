@@ -415,6 +415,23 @@ html.js .fdp-root .mqt{padding-left:0}
 .fdp-root video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .fdp-root video::-webkit-media-controls-overlay-play-button{display:none!important}
 .fdp-root video::-webkit-media-controls{display:none!important}
+.fdp-root .rate{white-space:nowrap;font-weight:500}
+.fdp-root .hc .txt p .rate{margin-left:4px;opacity:.85}
+.fdp-root .pgt .pgm{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fdp-root .pgt .pgm span{font-size:13px;line-height:1;padding:8px 11px;border-radius:999px;background:var(--paper2);color:var(--mute)}
+.fdp-root .pgt .pgm b{color:var(--ink);font-weight:600;margin-left:3px}
+.fdp-root .cats .cpr{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--ink)}
+.fdp-root .cats .cpr i{font-style:normal;font-weight:400;color:var(--mute);margin-left:6px}
+.fdp-root .card .rate,.fdp-root .pick .res .rate{margin-top:4px;font-size:12px;color:var(--mute)}
+.fdp-root .menu .cs b{color:var(--ink);font-weight:600}
+.fdp-root footer .fin{display:grid;gap:6px;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.fdp-root footer .fin p{margin:0;color:var(--ink);font-size:13px;line-height:1.6}
+.fdp-root footer .fin b{display:inline-block;min-width:64px;font-weight:600}
+.fdp-root footer .fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px;font-size:13px;line-height:1.5}
+.fdp-root footer .fl div{display:flex;flex-direction:column;gap:6px}
+.fdp-root footer .fl b{color:var(--ink);font-weight:600;margin-bottom:2px}
+.fdp-root footer .fl a,.fdp-root footer .fl span{color:var(--mute);text-decoration:none}
+.fdp-root footer .flg{font-size:12px;line-height:1.7}
 .fdp-root[data-page=brand]{background:#0B0C0D;color:#EEF0F2}
 .fdp-root[data-page=brand] .k{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:#7A8088;margin-bottom:14px}
 .fdp-root[data-page=brand] .ph{position:relative;overflow:hidden;aspect-ratio:9/16;background:#151618}
@@ -952,6 +969,12 @@ video::-webkit-media-controls{display:none!important}
 .fdp .pv-doc .cap{min-height:0;padding:10px 12px 12px;gap:4px}
 .fdp .pv-cred .pv-doc .cap b{font-size:13.5px;line-height:1.35}
 .fdp .pv-cred .pv-note{margin-top:12px;font-size:10.5px;line-height:1.5}
+
+/* 12/13 IKEA study: 언제 · 어떻게 chips under the dose, shipping line under the last buy button */
+.fdp .pv-meta{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 0;padding:0;list-style:none}
+.fdp .pv-meta li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;background:var(--paper);font-size:14px;line-height:1.2;color:var(--ink)}
+.fdp .pv-meta span{font-size:12px;color:var(--mute)}
+.fdp .pv-ship{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mute)}
 
 
 /* ---- production overrides: the prototype's phone body becomes a centered column ---- */
