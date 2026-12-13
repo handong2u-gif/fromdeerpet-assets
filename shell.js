@@ -2,7 +2,7 @@
    Imweb keeps login, cart, checkout, orders and product options; this file only swaps the look.
    ?fdp=off turns it off for this browser (?fdp=on turns it back on). */
 (function () {
-  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@0c0f81f5e93f2dd7b66da7b1419925a95fe20b34/';
+  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@4d7369b62c57daf1d23f86b61dddd3061f2b523a/';
   var H = document.documentElement;
   var q = new URLSearchParams(location.search);
   try {
