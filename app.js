@@ -18,7 +18,7 @@
   const strip = sc => {
     if (sc.dataset.hsb || sc.closest('.hsbw') || sc.clientHeight < 60) return; sc.dataset.hsb = 1;
     const w = document.createElement('div'); w.className = 'hsbw'; sc.parentNode.insertBefore(w, sc); w.appendChild(sc);
-    const step = () => { const it = items(sc); return it.length > 1 ? Math.abs(it[1].getBoundingClientRect().left - it[0].getBoundingClientRect().left) : sc.clientWidth * .8; };
+    const step = () => { const it = items(sc); return it.length > 1 ? Math.abs(it[1].offsetLeft - it[0].offsetLeft) || sc.clientWidth * .8 : sc.clientWidth * .8; };
     const upd = window.__fdpArrows(w, {
       prev: () => sc.scrollBy({ left: -step(), behavior: 'smooth' }), next: () => sc.scrollBy({ left: step(), behavior: 'smooth' }),
       can: () => [sc.scrollLeft > 4, sc.scrollLeft < sc.scrollWidth - sc.clientWidth - 4],
