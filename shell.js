@@ -2,7 +2,11 @@
    Imweb keeps login, cart, checkout, orders and product options; this file only swaps the look.
    ?fdp=off turns it off for this browser (?fdp=on turns it back on). */
 (function () {
-  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@f1cb54fe9a54f17c2167ff7d2c2ab22b9a839dc8/';
+  if (window.__fdpShell || window.__fdpGaveUp) return;   /* a late copy from a slow CDN host must not draw a second site */
+  window.__fdpShell = 1;
+  var B = 'https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@1897e870473cd9d443626f1d4147fe97dd117fed/', CDN = 'cdn.jsdelivr.net', ALT = 'fastly.jsdelivr.net', me = document.currentScript && document.currentScript.src || '';
+  var HOST = (me.match(/^https:\/\/([a-z]+\.jsdelivr\.net)\//) || [])[1] || CDN;   /* the loader may have fallen back to a mirror */
+  if (HOST !== CDN) { B = B.replace(CDN, HOST); ALT = CDN; }
   var H = document.documentElement;
   var q = new URLSearchParams(location.search);
   try {
@@ -12,10 +16,16 @@
   } catch (e) {}
   if (/^\/admin/.test(location.pathname)) return bail();
 
+  /* /?utm_source=… /?NaPm=… are ads and links landing on the home page; /?bmode=view&idx=… belongs to Imweb */
+  function ownQuery() {
+    var own = false;
+    q.forEach(function (v, k) { if (!/^(p|fdp|ref|from|source|srsltid|.*clid|g[bw]raid|wbraid|igshid?|NaPm|_gl|_ga|(utm|n|na|nt|fb|gad|hsa|mc|kakao|af|airbridge)_.*)$/i.test(k)) own = true; });
+    return own;
+  }
   var path = location.pathname.replace(/\/+$/, '') || '/';
   var PAGES = { home: 1, brand: 1, story: 1, dog: 1, cat: 1, stick: 1, mag: 1, inbox: 1 };
   var page = null;
-  if (path === '/') page = PAGES[q.get('p')] ? q.get('p') : (q.toString() && !q.get('p') && !q.get('fdp') ? null : 'home');
+  if (path === '/') page = PAGES[q.get('p')] ? q.get('p') : (ownQuery() ? null : 'home');
   else if (path === '/dog') page = 'dog';
   else if (path === '/cat') page = 'cat';
   else if (path === '/brand') page = 'brand';
@@ -25,10 +35,19 @@
   var prod = path === '/shop_view' ? PROD[q.get('idx')] : pid ? PROD[pid[1]] : null;
 
   function bail() { H.classList.remove('fdp-chrome', 'fdp-page'); window.__fdpReady = true; }
-  function get(u) { return fetch(B + u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return u.slice(-5) === '.json' ? r.json() : r.text(); }); }
+  function grab(url, ms) {
+    var c = window.AbortController ? new AbortController() : null, t = c && setTimeout(function () { c.abort(); }, ms);
+    return fetch(url, c ? { signal: c.signal } : {}).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); }).then(function (x) { clearTimeout(t); return x; });
+  }
+  function get(u) {
+    return grab(B + u, 6000).catch(function () { return grab((B + u).replace(HOST, ALT), 9000); }).then(function (x) {
+      if (HOST !== CDN) x = x.split('https://' + CDN + '/gh/').join('https://' + HOST + '/gh/');
+      return u.slice(-5) === '.json' ? JSON.parse(x) : x;
+    });
+  }
   function el(html, cls, attrs) { var d = document.createElement('div'); d.className = 'fdp-root ' + cls; if (attrs) for (var k in attrs) d.setAttribute(k, attrs[k]); d.innerHTML = html; return d; }
   function run(code) { var s = document.createElement('script'); s.textContent = code; document.body.appendChild(s); }
-  function load(src) { return new Promise(function (ok) { var s = document.createElement('script'); s.src = src; s.onload = s.onerror = ok; document.body.appendChild(s); }); }
+  function load(src, last) { return new Promise(function (ok) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = last ? ok : function () { load(src.replace(HOST, ALT), 1).then(ok); }; document.body.appendChild(s); }); }
   function refresh() { if (window.ScrollTrigger) { try { ScrollTrigger.sort(); ScrollTrigger.refresh(); } catch (e) {} } }
 
   /* Lenis is not loaded on Imweb (Imweb has its own scroll handling); app.js gets a native-scroll stand-in */
@@ -58,8 +77,9 @@
     setTimeout(function () { mo.disconnect(); }, 15000);
   }
 
+  function sheet(href, last) { return new Promise(function (ok) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = ok; l.onerror = last ? ok : function () { sheet(href.replace(HOST, ALT), 1).then(ok); }; document.head.appendChild(l); }); }
   function start() {
-    var css = new Promise(function (ok) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = B + 'site.css'; l.onload = l.onerror = ok; document.head.appendChild(l); });
+    var css = sheet(B + 'site.css');
     var jobs = [get('chrome.html')];
     if (page) { jobs.push(get('pages/' + page + '.html')); jobs.push(get('pages/scripts.json')); }
     if (prod) jobs.push(get('detail/' + prod + '.html'));
