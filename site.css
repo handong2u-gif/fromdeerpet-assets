@@ -1235,6 +1235,37 @@ video::-webkit-media-controls{display:none!important}
 .fdp .pv-mag__close.pv-mag__ng .m{aspect-ratio:3/2;max-height:none}
 .fdp .pv-mag__close.pv-mag__ng figcaption p{font-size:clamp(22px,6vw,26px)}
 
+/* 먹여도 돼요? finder (12/14, Preact island islands/src/safe) */
+.fdp .pv-safe{background:var(--paper)}
+.fdp .pv-safe .pv-line{margin-top:18px;font-weight:400;color:var(--mute);font-size:16px;line-height:1.65}
+.fdp .pv-sf-host{margin-top:32px}
+.fdp .pv-sf__q{font-size:13px;font-family:var(--mono);letter-spacing:0;color:var(--mute);margin:0 0 6px}
+.fdp .pv-sf fieldset.pv-sf__g{border:0;margin:0;padding:14px 0 0;min-width:0}
+.fdp .pv-sf legend.pv-sf__l{display:block;width:auto;border:0;margin:0 0 10px;padding:0;font-size:15px;line-height:1.4;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.fdp .pv-sf__chips{display:flex;flex-wrap:wrap;gap:8px}
+.fdp .pv-sf label.pv-sf__c{position:relative;display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:15px;font-weight:500;line-height:1;color:var(--ink);letter-spacing:-.02em;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out,scale .15s ease-out}
+.fdp .pv-sf label.pv-sf__c:active{scale:.96}
+.fdp .pv-sf label.pv-sf__c.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fdp .pv-sf__c input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.fdp .pv-sf__c:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.fdp .pv-sf__out{margin-top:26px}
+.fdp .pv-sf__card{background:#fff;border-radius:18px;padding:22px 20px 20px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.fdp .pv-sf__yes{display:flex;align-items:center;gap:10px;font-size:26px;line-height:1.25;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.fdp .pv-sf__yes::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.3l3 3 6-6.3' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+.fdp .pv-sf__card.is-wait .pv-sf__yes{color:var(--mute)}
+.fdp .pv-sf__card.is-wait .pv-sf__yes::before{background:#fff;border:1.5px solid var(--mute);box-sizing:border-box;background-image:none}
+.fdp .pv-sf__card ul{list-style:none;margin:14px 0 0;padding:0}
+.fdp .pv-sf__card li{position:relative;padding:10px 0 0 32px;font-size:15px;line-height:1.6;color:var(--ink)}
+.fdp .pv-sf__card li::before{content:"";position:absolute;left:10px;top:20px;width:4px;height:4px;border-radius:50%;background:var(--mute)}
+.fdp .pv-sf__proof{margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.fdp .pv-sf__proof div{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.fdp .pv-sf__proof dt{font-size:13px;font-weight:500;color:var(--mute);line-height:1.55}
+.fdp .pv-sf__proof dd{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+.fdp .pv-sf__card{animation:pvSfIn .3s ease-out both}
+}
+@keyframes pvSfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 
 /* ---- production overrides: the prototype's phone body becomes a centered column ---- */
 .fdp-root{width:100%!important;max-width:480px;margin:0 auto!important;box-shadow:none!important;position:relative;font-family:var(--sans);color:var(--ink)}
