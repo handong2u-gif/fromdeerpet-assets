@@ -16,8 +16,8 @@
   };
   const items = sc => { const k = [...sc.children].find(c => c.children.length > 1 && c.scrollWidth > sc.clientWidth + 4) || (sc.children.length > 1 ? sc : (sc.firstElementChild || sc)); return [...k.children].filter(x => x.offsetWidth); };
   const strip = sc => {
-    if (sc.dataset.hsb || sc.closest('.hsw') || sc.clientHeight < 60) return; sc.dataset.hsb = 1;
-    const w = document.createElement('div'); w.className = 'hsw'; sc.parentNode.insertBefore(w, sc); w.appendChild(sc);
+    if (sc.dataset.hsb || sc.closest('.hsbw') || sc.clientHeight < 60) return; sc.dataset.hsb = 1;
+    const w = document.createElement('div'); w.className = 'hsbw'; sc.parentNode.insertBefore(w, sc); w.appendChild(sc);
     const step = () => { const it = items(sc); return it.length > 1 ? Math.abs(it[1].getBoundingClientRect().left - it[0].getBoundingClientRect().left) : sc.clientWidth * .8; };
     const upd = window.__fdpArrows(w, {
       prev: () => sc.scrollBy({ left: -step(), behavior: 'smooth' }), next: () => sc.scrollBy({ left: step(), behavior: 'smooth' }),
@@ -28,7 +28,7 @@
     addEventListener('resize', upd); sc.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', upd, { once: true }));
   };
   const scan = () => document.querySelectorAll('.fdp-root *, .fdp *').forEach(e => {
-    if (e.dataset.hsb || e.classList.contains('hsw')) return;
+    if (e.dataset.hsb || e.classList.contains('hsbw')) return;
     const cs = getComputedStyle(e); if (!/auto|scroll/.test(cs.overflowX) || e.scrollWidth <= e.clientWidth + 4 || e.clientWidth < 100) return;
     if (e.matches('textarea, pre, table, select') || e.closest('.swiper, .pv-deck')) return; strip(e); });
   const boot = () => { scan(); [600, 1600, 3500, 6000, 9000].forEach(t => setTimeout(scan, t)); addEventListener('load', () => setTimeout(scan, 200)); };
