@@ -1,5 +1,6 @@
 <!-- fromdeerpet renewal 2026-12. off: ?fdp=off  on: ?fdp=on -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script async fetchpriority="high" src="https://cdn.jsdelivr.net/gh/handong2u-gif/fromdeerpet-assets@b5be51d5ca220a05a91871e38ee264320bc2dcc8/shell.js"></script>
 <style>
 html.fdp-chrome #doz_header_wrap,html.fdp-chrome #doz_footer_wrap,html.fdp-chrome #mobile_slide_menu_wrap{display:none!important}
 html.fdp-page body>.section_wrap,html.fdp-page body>.alpha_instagram_feed{display:none!important}
@@ -20,21 +21,13 @@ H.classList.add('fdp-chrome');
 var p=location.pathname.replace(/\/+$/,'')||'/',s=new URLSearchParams(q),own=false;
 s.forEach(function(v,k){if(!/^(p|fdp|ref|from|source|srsltid|.*clid|g[bw]raid|wbraid|igshid?|NaPm|_gl|_ga|(utm|n|na|nt|fb|gad|hsa|mc|kakao|af|airbridge)_.*)$/i.test(k))own=true});
 if((p==='/'&&!own)||/^\/(dog|cat|brand|story)$/.test(p))H.classList.add('fdp-page');
-/* four files in order; if the CDN host hangs or fails, fetch what is missing from a mirror */
-var U=[['gsap','npm/gsap@3.13.0/dist/gsap.min.js'],['ScrollTrigger','npm/gsap@3.13.0/dist/ScrollTrigger.min.js'],['SplitText','npm/gsap@3.13.0/dist/SplitText.min.js'],['__fdpShell','gh/handong2u-gif/fromdeerpet-assets@fa59a86e89a10664c4157a509dffd7234b04c46e/shell.js']],
-HS=['cdn.jsdelivr.net','fastly.jsdelivr.net','gcore.jsdelivr.net'],n=-1,els=[],dead;
-function tag(u,seq){var e=document.createElement('script'),m=n;e.src='https://'+HS[n]+'/'+u[1];e.async=seq;e.onerror=function(){if(m===n)go()};els.push(e);document.head.appendChild(e);return e}
-function go(){if(window.__fdpShell||n>=HS.length-1)return;n++;
-dead=dead||document.implementation.createHTMLDocument('');els.forEach(function(e){e.onload=e.onerror=null;dead.adoptNode(e)});els=[];
-var L=U.filter(function(u){return!window[u[0]]});
-if(!n)L.forEach(function(u){tag(u,false)});
-else(function next(){if(L.length)tag(L.shift(),true).onload=next})()}
-/* fonts: added from script so a slow font host never holds the page back */
-['gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css','npm/@fontsource/ibm-plex-mono@5.1.0/400.css'].forEach(function(u){(function f(i){var l=document.createElement('link');l.rel='stylesheet';l.href='https://'+HS[i]+'/'+u;l.onerror=function(){if(i<2)f(i+1)};document.head.appendChild(l)})(0)});
-go();
-setTimeout(function(){if(!window.gsap)go()},3500);
-setTimeout(function(){go()},8000);
-setTimeout(function(){if(!window.__fdpReady&&!window.__fdpShell){window.__fdpGaveUp=1;H.classList.remove('fdp-chrome','fdp-page')}},14000);
-setTimeout(function(){if(!window.__fdpReady){H.classList.remove('fdp-chrome','fdp-page')}},26000);
+/* shell.js above holds the whole first screen. If its host hangs or fails, ask a mirror; shell.js itself runs only once */
+var me=document.querySelector('script[src*="fromdeerpet-assets@"]'),HS=['cdn.jsdelivr.net','fastly.jsdelivr.net','gcore.jsdelivr.net'],n=0;
+function go(m){if(window.__fdpShell||m!==n||n>=HS.length-1)return;n++;var e=document.createElement('script'),k=n;e.async=true;e.src=me.src.replace(HS[0],HS[n]);e.onerror=function(){go(k)};document.head.appendChild(e)}
+me.onerror=function(){go(0)};
+setTimeout(function(){go(0)},3500);
+setTimeout(function(){go(1)},8000);
+setTimeout(function(){if(!window.__fdpReady&&!window.__fdpShell){window.__fdpGaveUp=1;H.classList.remove('fdp-chrome','fdp-page','js')}},14000);
+setTimeout(function(){if(!window.__fdpReady){H.classList.remove('fdp-chrome','fdp-page','js')}},26000);
 }catch(e){}})();
 </script>
